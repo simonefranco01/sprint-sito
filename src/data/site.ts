@@ -106,3 +106,20 @@ export const homeFaq = [
     a: 'Sì: file e foto online, pezzo con spedizione tracciata.',
   },
 ];
+
+/** Modulo preventivo.
+ *  formEndpoint vuoto = backend non ancora scelto: il modulo non invia nulla
+ *  e lo dice chiaramente. Da compilare dopo la scelta con Simone. */
+export const quoteForm = {
+  formEndpoint: '',
+  maxFileLabel: '[limite] MB per file',
+  accept: '.jpg,.jpeg,.png,.heic,.heif,.pdf,.dxf,.dwg,.step,.stp,.stl,.3mf,.iges,.igs,.zip',
+  acceptLabel: 'JPG, PNG, HEIC, PDF, DXF, DWG, STEP/STP, STL, 3MF, IGES, ZIP',
+  quantities: [
+    { value: '1', label: '1 pezzo' },
+    { value: '2-10', label: '2–10' },
+    { value: '11-50', label: '11–50' },
+    { value: 'oltre-50', label: 'Oltre 50' },
+  ],
+  environments: ['Sotto carico o sforzo', 'Temperatura alta o bassa', 'Olio, grasso o sostanze chimiche', "All'esterno"],
+};

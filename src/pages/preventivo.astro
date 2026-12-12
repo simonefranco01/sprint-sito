@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { site } from '../data/site';
+---
+
+<Base
+  title="Richieda un preventivo: foto, disegno o file | Sprint"
+  description="Descriva il pezzo in quattro passaggi: da dove parte, a cosa serve, foto o file, contatti. Preventivo gratuito e senza impegno, file riservati."
+>
+  <PageHero
+    eyebrow="Preventivo gratuito e senza impegno"
+    title="Richieda un preventivo"
+    lead="Quattro passaggi. Solo i campi segnati sono obbligatori: se qualcosa non lo sa, lo vediamo insieme."
+  />
+
+  <section class="quote section">
+    <div class="wrap quote__grid">
+      <div class="quote__form">
+        <QuoteForm />
+      </div>
+
+      <aside class="quote__aside" aria-label="Altri modi per contattare Roberto">
+        <div class="aside-card">
+          <h2 class="aside-card__title">Cosa succede dopo</h2>
+          <ol class="aside-steps" role="list">
+            <li><strong>Leggo la richiesta</strong> e guardo foto e file.</li>
+            <li><strong>Se manca qualcosa</strong> le scrivo o la chiamo.</li>
+            <li><strong>Riceve il preventivo</strong> scritto, con limiti, tempi e costi.</li>
+          </ol>
+        </div>
+        <div class="aside-card aside-card--dark on-dark">
+          <h2 class="aside-card__title">Fa prima con una foto?</h2>
+          <p>Mandi una foto del pezzo su WhatsApp, anche senza compilare il modulo.</p>
+          <a class="btn btn--yellow" href={site.whatsappHref} data-event="whatsapp" data-pos="preventivo">Mandi una foto su WhatsApp</a>
+          <a class="aside-tel" href={site.phoneHref} data-event="telefono" data-pos="preventivo">Oppure chiami {site.phoneDisplay}</a>
+        </div>
+        <p class="aside-note">
+          File riservati: li uso solo per il suo preventivo. <a href="/riservatezza">Accordo di riservatezza su richiesta</a>.
+        </p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/quote-form.ts';
+</script>
+
+<style>
+  .quote__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 64px;
+    align-items: start;
+  }
+  .quote__aside {
+    position: sticky;
+    top: 100px;
+    display: grid;
+    gap: 16px;
+  }
+  .aside-card {
+    padding: 28px;
+    border-radius: 12px;
+    background: var(--lavanda);
+  }
+  .aside-card__title {
+    margin-bottom: 14px;
+    font-family: var(--font-titoli);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.15;
+    color: var(--viola-notte);
+  }
+  .aside-steps {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding-left: 20px;
+    font-size: 15px;
+    color: var(--testo);
+  }
+  .aside-steps strong {
+    color: var(--grafite);
+  }
+  .aside-card--dark {
+    background: var(--viola-notte);
+    color: var(--bianco);
+  }
+  .aside-card--dark .aside-card__title {
+    color: var(--bianco);
+  }
+  .aside-card--dark p {
+    margin-bottom: 18px;
+    font-size: 15px;
+    color: var(--morbido-2);
+  }
+  .aside-card--dark .btn {
+    width: 100%;
+  }
+  .aside-tel,
+  .aside-tel:hover {
+    display: block;
+    margin-top: 14px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--giallo);
+  }
+  .aside-note {
+    padding: 0 4px;
+    font-size: 14px;
+    color: var(--testo);
+  }
+  @media (max-width: 960px) {
+    .quote__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 48px;
+    }
+    .quote__aside {
+      position: static;
+    }
+  }
+</style>

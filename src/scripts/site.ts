@@ -1,3 +1,5 @@
+import { track } from './track';
+
 // Comportamenti leggeri del sito. Il contenuto resta visibile anche senza JavaScript.
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -67,3 +69,9 @@ if (toggle && menu) {
     if (mq.matches) setOpen(false);
   });
 }
+
+/* 5. Clic da misurare: preventivo (con posizione), WhatsApp, telefono, NDA. */
+document.addEventListener('click', (e) => {
+  const el = (e.target as HTMLElement).closest<HTMLElement>('[data-event]');
+  if (el) track(el.dataset.event!, { posizione: el.dataset.pos ?? '' });
+});

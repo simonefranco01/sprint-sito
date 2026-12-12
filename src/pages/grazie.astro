@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+---
+
+<Base
+  title="Richiesta inviata | Sprint"
+  description="La sua richiesta di preventivo è arrivata a Roberto Spirlì."
+  noindex
+>
+  <PageHero eyebrow="Richiesta inviata" title="Grazie, la richiesta è arrivata." lead={`Le rispondo entro ${site.responseTime}. Le ho mandato un'email con il riepilogo di quello che ha scritto.`} />
+
+  <section class="section">
+    <div class="wrap thanks">
+      <div>
+        <h2 class="h2 thanks__title">Cosa succede ora</h2>
+        <ol class="thanks__steps" role="list">
+          <li>
+            <span class="thanks__n" aria-hidden="true">1</span>
+            <div><h3>Leggo la richiesta</h3><p>Guardo foto, misure e file per capire il pezzo e dove lavora.</p></div>
+          </li>
+          <li>
+            <span class="thanks__n" aria-hidden="true">2</span>
+            <div><h3>Se manca qualcosa, glielo chiedo</h3><p>Una misura, una foto da un altro lato, il materiale dell'originale.</p></div>
+          </li>
+          <li>
+            <span class="thanks__n" aria-hidden="true">3</span>
+            <div><h3>Riceve il preventivo scritto</h3><p>Con limiti, tempi e costi. Gratuito e senza impegno.</p></div>
+          </li>
+        </ol>
+        <p class="thanks__note">Non trova l'email di riepilogo? Controlli nella cartella spam.</p>
+      </div>
+
+      <div class="thanks__card on-dark">
+        <h2>Ha altre foto?</h2>
+        <p>Le mandi su WhatsApp: le aggiungo alla sua richiesta.</p>
+        <a class="btn btn--yellow btn--lg" href={site.whatsappHref} data-event="whatsapp" data-pos="grazie">Mandi altre foto su WhatsApp</a>
+        <p class="thanks__home"><a href="/">Torna alla Home</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .thanks {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+  .thanks__title {
+    margin-bottom: 32px;
+  }
+  .thanks__steps {
+    display: grid;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .thanks__steps li {
+    display: flex;
+    gap: 18px;
+  }
+  .thanks__n {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--giallo);
+    font-family: var(--font-titoli);
+    font-size: 20px;
+  }
+  .thanks__steps h3 {
+    margin-bottom: 4px;
+    font-size: 20px;
+  }
+  .thanks__steps p,
+  .thanks__note {
+    color: var(--testo);
+  }
+  .thanks__note {
+    margin-top: 32px;
+    font-size: 15px;
+  }
+  .thanks__card {
+    padding: 36px;
+    border-radius: 12px;
+    background: var(--viola);
+    color: var(--bianco);
+  }
+  .thanks__card h2 {
+    margin-bottom: 10px;
+    font-family: var(--font-titoli);
+    font-weight: 400;
+    font-size: 28px;
+  }
+  .thanks__card > p {
+    margin-bottom: 24px;
+    color: var(--morbido-2);
+  }
+  .thanks__card .btn {
+    width: 100%;
+  }
+  .thanks__home {
+    margin-top: 20px;
+    text-align: center;
+  }
+  .thanks__home a,
+  .thanks__home a:hover {
+    color: var(--giallo);
+    font-weight: 700;
+  }
+  @media (max-width: 960px) {
+    .thanks {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 48px;
+    }
+  }
+</style>

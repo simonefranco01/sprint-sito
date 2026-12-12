@@ -1,0 +1,78 @@
+---
+// Intestazione scura per le pagine interne: stesso linguaggio dell'hero, più leggera.
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+}
+const { eyebrow, title, lead } = Astro.props;
+---
+
+<section class="page-hero on-dark" data-motion>
+  <div class="floor" aria-hidden="true"></div>
+  <div class="glow page-hero__glow" aria-hidden="true"></div>
+  <div class="wrap page-hero__wrap">
+    {eyebrow && <p class="page-hero__eyebrow">{eyebrow}</p>}
+    <h1 class="page-hero__title">{title}</h1>
+    {lead && <p class="page-hero__lead">{lead}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--viola-notte);
+    color: var(--bianco);
+  }
+  .page-hero .floor {
+    height: 60%;
+    opacity: 0.6;
+  }
+  .page-hero__glow {
+    width: 460px;
+    height: 460px;
+    left: -140px;
+    top: -60px;
+    background: var(--viola);
+    opacity: 0.9;
+    animation: drift1 14s ease-in-out infinite;
+  }
+  .page-hero__wrap {
+    position: relative;
+    padding-top: 152px;
+    padding-bottom: 72px;
+  }
+  .page-hero__eyebrow {
+    margin-bottom: 16px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--morbido);
+    animation: fade 0.8s 0.1s both;
+  }
+  .page-hero__title {
+    max-width: 900px;
+    font-family: var(--font-titoli);
+    font-weight: 400;
+    font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    animation: fade 0.9s 0.2s both;
+  }
+  .page-hero__lead {
+    max-width: 640px;
+    margin-top: 20px;
+    font-size: 18px;
+    color: var(--morbido-2);
+    animation: fade 0.9s 0.35s both;
+  }
+  @media (max-width: 960px) {
+    .page-hero__wrap {
+      padding-top: 120px;
+      padding-bottom: 56px;
+    }
+  }
+</style>

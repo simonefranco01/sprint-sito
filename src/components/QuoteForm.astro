@@ -1,0 +1,780 @@
+---
+// Modulo "Richiedi un preventivo" in 4 passaggi.
+// Senza JavaScript i passaggi sono tutti visibili, uno sotto l'altro, con la validazione del browser.
+// Con JavaScript (quote-form.ts) diventa un percorso a passaggi con barra di avanzamento.
+import { quoteForm, services, site, starts } from '../data/site';
+
+const steps = ['Da dove parte', 'Il pezzo', 'Foto e file', 'Contatti'];
+const serviceMap = Object.fromEntries(services.map((s) => [s.id, s.title]));
+---
+
+<form
+  id="quote-form"
+  class="qf"
+  action={quoteForm.formEndpoint || undefined}
+  method="post"
+  enctype="multipart/form-data"
+  data-endpoint={quoteForm.formEndpoint}
+  data-services={JSON.stringify(serviceMap)}
+>
+  <!-- Barra di avanzamento (solo con JavaScript) -->
+  <div class="qf-progress js-only">
+    <p class="qf-progress__label" aria-live="polite" data-progress-label>Passaggio 1 di 4: {steps[0]}</p>
+    <div class="qf-progress__bar" aria-hidden="true"><span data-progress-fill></span></div>
+    <ol class="qf-progress__steps" role="list">
+      {
+        steps.map((label, i) => (
+          <li data-progress-step={i + 1}>
+            <span class="qf-progress__n">{i + 1}</span>
+            <span class="qf-progress__text">{label}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+
+  <div class="qf-service" data-service-box hidden>
+    <span>Servizio: <strong data-service-label></strong></span>
+    <button type="button" class="qf-link" data-service-clear>Rimuovi</button>
+    <input type="hidden" name="servizio" value="" data-service-input />
+  </div>
+
+  <!-- 1. Da dove parte -->
+  <fieldset class="qf-step" data-step="1" aria-describedby="err-partenza">
+    <legend class="qf-step__title" tabindex="-1"><span class="qf-step__n" aria-hidden="true">1</span>Da dove parte?</legend>
+    <p class="qf-help">Scelga una strada. Non serve sapere nulla di stampa 3D.</p>
+    <div class="qf-choices">
+      {
+        starts.map((s) => (
+          <label class="qf-choice">
+            <input type="radio" name="partenza" value={s.key} required />
+            <span class="qf-choice__body">
+              <span class="qf-choice__title">{s.title}</span>
+              <span class="qf-choice__text">{s.text}</span>
+            </span>
+          </label>
+        ))
+      }
+    </div>
+    <p class="qf-error" id="err-partenza" data-error-for="partenza" hidden></p>
+  </fieldset>
+
+  <!-- 2. Il pezzo -->
+  <fieldset class="qf-step" data-step="2">
+    <legend class="qf-step__title" tabindex="-1"><span class="qf-step__n" aria-hidden="true">2</span>Il pezzo</legend>
+
+    <div class="qf-field">
+      <label for="descrizione">Qual è il problema? <span class="qf-req">obbligatorio</span></label>
+      <p class="qf-hint" id="hint-descrizione">Cosa si è rotto, cosa manca o cosa deve fare il pezzo. Bastano poche righe.</p>
+      <textarea id="descrizione" name="descrizione" rows="5" required aria-describedby="hint-descrizione err-descrizione"></textarea>
+      <p class="qf-error" id="err-descrizione" data-error-for="descrizione" hidden></p>
+    </div>
+
+    <div class="qf-field">
+      <label for="uso">A cosa serve e dove lavora?</label>
+      <p class="qf-hint" id="hint-uso">Per esempio: quanto carico regge, a che temperatura lavora, se è a contatto con olio o all'esterno.</p>
+      <textarea id="uso" name="uso" rows="3" aria-describedby="hint-uso"></textarea>
+    </div>
+
+    <fieldset class="qf-field qf-sub">
+      <legend>Condizioni di lavoro <span class="qf-opt">facoltativo</span></legend>
+      <div class="qf-tags">
+        {
+          quoteForm.environments.map((env) => (
+            <label class="qf-tag">
+              <input type="checkbox" name="ambiente" value={env} />
+              <span>{env}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <fieldset class="qf-field qf-sub" aria-describedby="err-quantita">
+      <legend>Quanti pezzi servono? <span class="qf-req">obbligatorio</span></legend>
+      <div class="qf-tags">
+        {
+          quoteForm.quantities.map((q) => (
+            <label class="qf-tag">
+              <input type="radio" name="quantita" value={q.value} required />
+              <span>{q.label}</span>
+            </label>
+          ))
+        }
+      </div>
+      <p class="qf-error" id="err-quantita" data-error-for="quantita" hidden></p>
+    </fieldset>
+
+    <div class="qf-field qf-field--short">
+      <label for="scadenza">Entro quando le serve? <span class="qf-opt">facoltativo</span></label>
+      <input type="date" id="scadenza" name="scadenza" />
+    </div>
+  </fieldset>
+
+  <!-- 3. Foto e file -->
+  <fieldset class="qf-step" data-step="3">
+    <legend class="qf-step__title" tabindex="-1"><span class="qf-step__n" aria-hidden="true">3</span>Foto e file <span class="qf-opt">facoltativo</span></legend>
+    <p class="qf-help"><strong>Foto da più lati, con un metro o un calibro accanto.</strong> Se ha un disegno o un file 3D, lo aggiunga qui.</p>
+
+    <div class="qf-drop" data-drop>
+      <input
+        type="file"
+        id="allegati"
+        name="allegati"
+        multiple
+        accept={quoteForm.accept}
+        data-accept-label={quoteForm.acceptLabel}
+        class="qf-drop__input"
+        aria-describedby="hint-allegati err-allegati"
+      />
+      <label for="allegati" class="qf-drop__label">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"></path>
+        </svg>
+        <span class="qf-drop__title">Trascini qui i file <span class="qf-drop__or">oppure</span> <span class="qf-drop__pick">li scelga dal dispositivo</span></span>
+        <span class="qf-hint" id="hint-allegati">{quoteForm.acceptLabel} · {quoteForm.maxFileLabel}</span>
+      </label>
+    </div>
+    <p class="qf-error" id="err-allegati" data-error-for="allegati" hidden></p>
+    <ul class="qf-files" data-file-list role="list" aria-live="polite"></ul>
+
+    <div class="qf-field">
+      <label for="link_file">File grandi? Incolli un link WeTransfer o Google Drive</label>
+      <input type="url" id="link_file" name="link_file" inputmode="url" placeholder="https://" aria-describedby="err-link_file" />
+      <p class="qf-error" id="err-link_file" data-error-for="link_file" hidden></p>
+    </div>
+  </fieldset>
+
+  <!-- 4. Contatti -->
+  <fieldset class="qf-step" data-step="4">
+    <legend class="qf-step__title" tabindex="-1"><span class="qf-step__n" aria-hidden="true">4</span>Contatti</legend>
+
+    <div class="qf-grid">
+      <div class="qf-field">
+        <label for="nome">Nome e cognome <span class="qf-req">obbligatorio</span></label>
+        <input type="text" id="nome" name="nome" autocomplete="name" required aria-describedby="err-nome" />
+        <p class="qf-error" id="err-nome" data-error-for="nome" hidden></p>
+      </div>
+      <div class="qf-field">
+        <label for="email">Email <span class="qf-req">obbligatorio</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="err-email" />
+        <p class="qf-error" id="err-email" data-error-for="email" hidden></p>
+      </div>
+      <div class="qf-field">
+        <label for="azienda">Azienda <span class="qf-opt">facoltativo</span></label>
+        <input type="text" id="azienda" name="azienda" autocomplete="organization" />
+      </div>
+      <div class="qf-field">
+        <label for="telefono">Telefono <span class="qf-opt" data-phone-flag>facoltativo</span></label>
+        <input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" aria-describedby="err-telefono" />
+        <p class="qf-error" id="err-telefono" data-error-for="telefono" hidden></p>
+      </div>
+    </div>
+
+    <fieldset class="qf-field qf-sub">
+      <legend>Come preferisce essere ricontattato?</legend>
+      <div class="qf-tags">
+        <label class="qf-tag"><input type="radio" name="contatto" value="email" checked /><span>Email</span></label>
+        <label class="qf-tag"><input type="radio" name="contatto" value="telefono" /><span>Telefono</span></label>
+        <label class="qf-tag"><input type="radio" name="contatto" value="whatsapp" /><span>WhatsApp</span></label>
+      </div>
+    </fieldset>
+
+    <label class="qf-check">
+      <input type="checkbox" name="nda" value="si" />
+      <span>Vorrei firmare un accordo di riservatezza prima di inviare i file. <a href="/riservatezza">Come tratto i file</a></span>
+    </label>
+
+    <label class="qf-check">
+      <input type="checkbox" name="privacy" value="si" required aria-describedby="err-privacy" />
+      <span>Ho letto l'<a href="/privacy">informativa privacy</a> e acconsento al trattamento dei dati per ricevere il preventivo. <span class="qf-req">obbligatorio</span></span>
+    </label>
+    <p class="qf-error" id="err-privacy" data-error-for="privacy" hidden></p>
+
+    <div class="qf-submit">
+      <button type="submit" class="btn btn--yellow btn--lg" data-submit>Invii la richiesta</button>
+      <ul class="qf-promises" role="list">
+        <li>Risposta entro {site.responseTime}</li>
+        <li>File riservati, usati solo per questo preventivo</li>
+        <li>Preventivo gratuito e senza impegno</li>
+      </ul>
+    </div>
+    <div class="qf-status" data-status role="status" hidden></div>
+  </fieldset>
+
+  <!-- Navigazione tra i passaggi (solo con JavaScript) -->
+  <div class="qf-nav js-only" data-nav>
+    <button type="button" class="btn qf-back" data-back>← Indietro</button>
+    <button type="button" class="btn btn--yellow qf-next" data-next>Avanti →</button>
+  </div>
+</form>
+
+<style>
+  .qf {
+    --focus: var(--viola);
+  }
+  :global(html:not(.js)) .js-only {
+    display: none !important;
+  }
+
+  /* ---------- Barra di avanzamento ---------- */
+  .qf-progress {
+    margin-bottom: 40px;
+  }
+  .qf-progress__label {
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--viola);
+  }
+  .qf-progress__bar {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--lavanda);
+    overflow: hidden;
+  }
+  .qf-progress__bar span {
+    display: block;
+    height: 100%;
+    background: var(--viola);
+    transform-origin: left;
+    transform: scaleX(0.25);
+    transition: transform 0.5s var(--ease);
+  }
+  .qf-progress__steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--acciaio);
+  }
+  .qf-progress__steps li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .qf-progress__n {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--morbido-2);
+    font-size: 12px;
+    transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+  }
+  .qf-progress__steps li[aria-current='step'] {
+    color: var(--viola-notte);
+  }
+  .qf-progress__steps li[aria-current='step'] .qf-progress__n,
+  .qf-progress__steps li.is-done .qf-progress__n {
+    background: var(--viola);
+    border-color: var(--viola);
+    color: var(--bianco);
+  }
+
+  /* ---------- Passaggi ---------- */
+  .qf-step {
+    margin: 0 0 48px;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  /* Evita il lampo di tutti i passaggi prima che lo script parta */
+  :global(html.js) .qf:not(.is-ready) .qf-step:not([data-step='1']) {
+    display: none;
+  }
+  :global(html.js) .qf-step {
+    margin-bottom: 0;
+    animation: fade 0.5s var(--ease) both;
+  }
+  .qf-step__title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 12px;
+    padding: 0;
+    font-family: var(--font-titoli);
+    font-size: clamp(28px, 1.2rem + 1.4vw, 36px);
+    line-height: 1.1;
+    color: var(--viola-notte);
+  }
+  .qf-step__title:focus {
+    outline: none;
+  }
+  .qf-step__n {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--giallo);
+    color: var(--grafite);
+    font-size: 20px;
+  }
+  .qf-help {
+    margin-bottom: 24px;
+    font-size: 16px;
+    color: var(--testo);
+  }
+
+  /* Scelte del passaggio 1 */
+  .qf-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .qf-choice {
+    position: relative;
+    display: block;
+    cursor: pointer;
+  }
+  .qf-choice input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .qf-choice__body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    padding: 22px 22px 22px 56px;
+    border: 2px solid var(--morbido-2);
+    border-radius: 10px;
+    background: var(--bianco);
+    transition: border-color 0.2s, background-color 0.2s, transform 0.25s var(--ease);
+  }
+  .qf-choice__body::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 24px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--viola);
+    background: var(--bianco);
+    transition: box-shadow 0.2s;
+  }
+  .qf-choice:hover .qf-choice__body {
+    border-color: var(--viola);
+    transform: translateY(-2px);
+  }
+  .qf-choice input:checked + .qf-choice__body {
+    border-color: var(--viola);
+    background: var(--lavanda);
+  }
+  .qf-choice input:checked + .qf-choice__body::before {
+    box-shadow: inset 0 0 0 4px var(--bianco);
+    background: var(--viola);
+  }
+  .qf-choice input:focus-visible + .qf-choice__body {
+    outline: 3px solid var(--viola);
+    outline-offset: 3px;
+  }
+  .qf-choice__title {
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--viola-notte);
+  }
+  .qf-choice__text {
+    font-size: 15px;
+    color: var(--testo);
+  }
+
+  /* ---------- Campi ---------- */
+  .qf-field {
+    margin: 0 0 24px;
+    min-width: 0;
+  }
+  .qf-sub {
+    padding: 0;
+    border: 0;
+  }
+  .qf-field label,
+  .qf-sub legend {
+    display: block;
+    margin-bottom: 8px;
+    padding: 0;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--grafite);
+  }
+  .qf-req,
+  .qf-opt {
+    margin-left: 6px;
+    font-family: var(--font-testo);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--acciaio);
+  }
+  .qf-req {
+    color: var(--viola);
+  }
+  .qf-hint {
+    margin: -2px 0 8px;
+    font-size: 14px;
+    color: var(--acciaio);
+  }
+  .qf input[type='text'],
+  .qf input[type='email'],
+  .qf input[type='tel'],
+  .qf input[type='url'],
+  .qf input[type='date'],
+  .qf textarea {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    padding: 13px 16px;
+    border: 2px solid var(--morbido-2);
+    border-radius: 8px;
+    background: var(--bianco);
+    font: inherit;
+    font-size: 16px;
+    color: var(--grafite);
+    transition: border-color 0.2s;
+  }
+  .qf textarea {
+    resize: vertical;
+    line-height: 1.5;
+  }
+  .qf input:hover,
+  .qf textarea:hover {
+    border-color: var(--morbido);
+  }
+  .qf input:focus-visible,
+  .qf textarea:focus-visible {
+    border-color: var(--viola);
+    outline: 3px solid rgba(74, 36, 176, 0.25);
+    outline-offset: 0;
+  }
+  .qf [aria-invalid='true'] {
+    border-color: #b3261e !important;
+  }
+  .qf-field--short input {
+    max-width: 260px;
+  }
+  .qf-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
+  }
+
+  /* Pillole (quantità, ambiente, contatto) */
+  .qf-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .qf-tag {
+    position: relative;
+    display: inline-block !important;
+    margin: 0 !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+  }
+  .qf-tag input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .qf-tag span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 10px 18px;
+    border: 2px solid var(--morbido-2);
+    border-radius: 999px;
+    background: var(--bianco);
+    font-size: 15px;
+    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+  }
+  .qf-tag:hover span {
+    border-color: var(--viola);
+  }
+  .qf-tag input:checked + span {
+    border-color: var(--viola);
+    background: var(--viola);
+    color: var(--bianco);
+  }
+  .qf-tag input:focus-visible + span {
+    outline: 3px solid var(--viola);
+    outline-offset: 3px;
+  }
+
+  /* Caselle */
+  .qf-check {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--testo);
+    cursor: pointer;
+  }
+  .qf-check input {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    margin: 1px 0 0;
+    accent-color: var(--viola);
+    cursor: pointer;
+  }
+
+  /* ---------- Caricamento file ---------- */
+  .qf-drop {
+    position: relative;
+    border: 2px dashed var(--morbido);
+    border-radius: 12px;
+    background: var(--lavanda);
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .qf-drop.is-over {
+    border-color: var(--viola);
+    background: #e2dcf7;
+  }
+  .qf-drop__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+  .qf-drop__input:focus-visible + .qf-drop__label {
+    outline: 3px solid var(--viola);
+    outline-offset: 4px;
+    border-radius: 10px;
+  }
+  .qf-drop__label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 40px 24px;
+    text-align: center;
+    color: var(--viola);
+    cursor: pointer;
+  }
+  .qf-drop__title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--viola-notte);
+  }
+  .qf-drop__or {
+    font-weight: 400;
+    color: var(--testo);
+  }
+  .qf-drop__pick {
+    color: var(--viola);
+    text-decoration: underline;
+  }
+  .qf-drop .qf-hint {
+    margin: 0;
+  }
+  .qf-files {
+    display: grid;
+    gap: 8px;
+    margin: 14px 0 28px;
+    padding: 0;
+    list-style: none;
+  }
+  .qf-files:empty {
+    margin-bottom: 20px;
+  }
+  .qf-files :global(li) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 10px 10px 16px;
+    border: 1px solid var(--morbido-2);
+    border-radius: 8px;
+    background: var(--bianco);
+    font-size: 15px;
+  }
+  .qf-files :global(.qf-file__name) {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .qf-files :global(.qf-file__size) {
+    color: var(--acciaio);
+    font-size: 14px;
+  }
+  .qf-files :global(button) {
+    min-height: 40px;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--viola);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .qf-files :global(button:hover) {
+    background: var(--lavanda);
+  }
+
+  /* ---------- Errori e stato ---------- */
+  .qf-error {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #b3261e;
+  }
+  .qf-error::before {
+    content: '!';
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: #b3261e;
+    color: var(--bianco);
+    font-size: 12px;
+  }
+  .qf-error[hidden] {
+    display: none;
+  }
+  .qf-status {
+    margin-top: 20px;
+    padding: 18px 20px;
+    border-radius: 10px;
+    border: 2px solid var(--viola);
+    background: var(--lavanda);
+    color: var(--viola-notte);
+    font-weight: 600;
+  }
+
+  /* ---------- Servizio preselezionato ---------- */
+  .qf-service {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: var(--lavanda);
+    color: var(--viola-notte);
+    font-size: 15px;
+  }
+  .qf-service[hidden] {
+    display: none;
+  }
+  .qf-link {
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: var(--viola);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  /* ---------- Invio e navigazione ---------- */
+  .qf-submit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 32px;
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--morbido-2);
+  }
+  .qf-submit button {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .qf-submit button[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .qf-promises {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    color: var(--testo);
+  }
+  .qf-promises li::before {
+    content: '✓';
+    margin-right: 8px;
+    font-weight: 700;
+    color: var(--viola);
+  }
+  .qf-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid var(--morbido-2);
+  }
+  .qf-nav button {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .qf-back {
+    background: transparent;
+    color: var(--viola);
+    border: 2px solid var(--morbido-2) !important;
+  }
+  .qf-back:hover {
+    border-color: var(--viola) !important;
+  }
+  .qf-back[hidden],
+  .qf-next[hidden] {
+    display: none;
+  }
+  .qf-next {
+    margin-left: auto;
+  }
+
+  @media (max-width: 640px) {
+    .qf-choices,
+    .qf-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .qf-progress__text {
+      display: none;
+    }
+    .qf-progress__steps li[aria-current='step'] .qf-progress__text {
+      display: inline;
+    }
+    .qf-progress__steps {
+      grid-template-columns: auto auto auto auto;
+      justify-content: start;
+      gap: 12px;
+    }
+    .qf-submit .btn {
+      width: 100%;
+    }
+  }
+</style>
