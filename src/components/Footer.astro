@@ -1,0 +1,103 @@
+---
+import logoUrl from '../../assets/logo/logo_sf_grafite.svg?url';
+import { quoteHref, site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<div class="bands" data-motion aria-hidden="true"></div>
+<footer class="footer on-dark">
+  <div class="g4 wrap footer__grid">
+    <div>
+      <img src={logoUrl} alt="Sprint" width="138" height="40" class="footer__logo" loading="lazy" />
+      <p class="footer__name">{site.person}</p>
+      <p class="footer__payoff">{site.payoff}</p>
+    </div>
+    <nav aria-label="Pagine del sito">
+      <p class="footer__title">Sito</p>
+      <a href="/servizi">Servizi</a>
+      <a href="/roberto-spirli">Chi è Roberto</a>
+      <a href="/domande-frequenti">FAQ</a>
+      <a href={quoteHref} data-event="cta_preventivo" data-pos="footer">Richiedi un preventivo</a>
+    </nav>
+    <div>
+      <p class="footer__title">Contatti</p>
+      <a href={site.phoneHref} data-event="telefono" data-pos="footer">{site.phoneDisplay}</a>
+      <a href={site.whatsappHref} data-event="whatsapp" data-pos="footer">WhatsApp</a>
+      <p>{site.email}</p>
+      <p>{site.location} · tutta Italia</p>
+    </div>
+    <nav aria-label="Note legali">
+      <p class="footer__title">Note legali</p>
+      <a href="/privacy">Privacy policy</a>
+      <a href="/cookie">Cookie policy</a>
+      <a href="/riservatezza">Riservatezza dei file</a>
+      <a href="/note-legali">Note legali</a>
+      <!-- Da collegare al gestore del consenso quando sarà scelto lo strumento di statistica -->
+      <a href="/cookie#gestisci">Gestisci i cookie</a>
+    </nav>
+  </div>
+  <div class="wrap footer__legal">
+    {site.legalName} · P.IVA {site.vat} · © {year} {site.name}
+  </div>
+</footer>
+
+<style>
+  .bands {
+    height: 22px;
+    background-color: var(--viola-notte);
+    background-image: repeating-linear-gradient(-30deg, var(--giallo) 0 10px, transparent 10px 22px);
+    background-size: 64px 22px;
+    animation: bands 1.2s linear infinite;
+  }
+  @keyframes bands {
+    to {
+      background-position: 64px 0;
+    }
+  }
+  .footer {
+    background: var(--grafite);
+    color: var(--morbido);
+    font-size: 15px;
+  }
+  .footer__grid {
+    gap: 32px;
+    padding-top: 64px;
+    padding-bottom: 40px;
+  }
+  .footer__grid > * {
+    line-height: 2;
+  }
+  .footer__grid a,
+  .footer__grid p {
+    display: block;
+    margin: 0;
+    color: var(--morbido);
+  }
+  .footer__grid a:hover {
+    color: var(--bianco);
+  }
+  .footer__logo {
+    height: 40px;
+    width: auto;
+  }
+  .footer .footer__name {
+    margin-top: 16px;
+    font-weight: 600;
+    color: var(--bianco);
+  }
+  .footer .footer__title {
+    font-weight: 700;
+    color: var(--bianco);
+  }
+  .footer__legal {
+    padding-top: 20px;
+    padding-bottom: 96px;
+    border-top: 1px solid #34353a;
+    font-size: 13px;
+  }
+  @media (min-width: 961px) {
+    .footer__legal {
+      padding-bottom: 32px;
+    }
+  }
+</style>

@@ -1,0 +1,107 @@
+---
+// Due nastri sotto l'hero, in direzioni opposte: servizi su giallo, garanzie su grafite.
+// Il contenuto è ripetuto due volte per lo scorrimento continuo: la seconda copia è nascosta
+// ai lettori di schermo.
+import { site } from '../data/site';
+
+const servizi = ['Ricambi fuori produzione', 'Prototipi funzionali', 'Attrezzature e dime', 'Piccole serie', 'Progettazione meccanica'];
+const garanzie = [
+  `Risposta entro ${site.responseTime}`,
+  'Anche un solo pezzo',
+  'File riservati, NDA su richiesta',
+  'Spedizione in tutta Italia',
+  'Oltre 20 anni di progettazione',
+];
+---
+
+<div class="ribbons" data-motion>
+  <div class="ribbon ribbon--yellow">
+    <div class="marq">
+      {
+        [0, 1].map((copy) => (
+          <ul class="ribbon__list" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {servizi.map((s) => (
+              <li>
+                {s}
+                <span class="sep" aria-hidden="true">■</span>
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+  <div class="ribbon ribbon--dark">
+    <div class="marq marq--reverse">
+      {
+        [0, 1].map((copy) => (
+          <ul class="ribbon__list" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {garanzie.map((g) => (
+              <li>
+                {g}
+                <span class="sep" aria-hidden="true">/</span>
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .ribbon {
+    overflow: hidden;
+  }
+  .ribbon__list {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    white-space: nowrap;
+  }
+  .ribbon__list li {
+    display: flex;
+    align-items: center;
+  }
+  .ribbon--yellow {
+    background: var(--giallo);
+    color: var(--grafite);
+    padding: 18px 0;
+    border-top: 2px solid var(--viola-notte);
+  }
+  .ribbon--yellow .ribbon__list {
+    font-family: var(--font-titoli);
+    font-size: 28px;
+  }
+  .ribbon--yellow li {
+    gap: 40px;
+    padding-right: 40px;
+  }
+  .ribbon--yellow .sep {
+    color: var(--viola);
+  }
+  .ribbon--dark {
+    background: var(--grafite);
+    color: var(--morbido-2);
+    padding: 14px 0;
+  }
+  .ribbon--dark .ribbon__list {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .ribbon--dark li {
+    gap: 48px;
+    padding-right: 48px;
+  }
+  .ribbon--dark .sep {
+    color: var(--giallo);
+  }
+  @media (max-width: 960px) {
+    .ribbon--yellow .ribbon__list {
+      font-size: 22px;
+    }
+  }
+</style>

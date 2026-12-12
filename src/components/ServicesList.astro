@@ -1,0 +1,123 @@
+---
+// Elenco dei servizi con la scritta "Servizi" gigante che scorre dietro.
+import { services } from '../data/site';
+---
+
+<section id="servizi" class="services section" data-motion aria-labelledby="services-title">
+  <div class="services__ghost" aria-hidden="true">
+    <div class="marq">
+      <span>Servizi</span><span>Servizi</span><span>Servizi</span><span>Servizi</span>
+    </div>
+  </div>
+  <div class="wrap services__wrap">
+    <h2 id="services-title" class="h2 rv services__title">Servizi</h2>
+    <ul class="services__list" role="list">
+      {
+        services.map((s, i) => (
+          <li class="rv">
+            <a class="row" href={`/servizi#${s.id}`}>
+              <span class="row__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="row__title">{s.title}</h3>
+              <p class="row__text">{s.text}</p>
+              <span class="row__arr" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .services {
+    position: relative;
+    overflow: hidden;
+  }
+  .services__ghost {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    right: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .services__ghost .marq {
+    gap: 60px;
+    font-family: var(--font-titoli);
+    font-size: clamp(110px, 14vw, 180px);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--lavanda);
+    white-space: nowrap;
+    animation-duration: 40s;
+  }
+  .services__ghost span {
+    padding-right: 60px;
+  }
+  .services__wrap {
+    position: relative;
+  }
+  .services__title {
+    margin: 80px 0 44px;
+  }
+  .services__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 3px solid var(--viola);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 28px 16px;
+    border-bottom: 1px solid var(--morbido-2);
+    color: var(--grafite);
+    text-decoration: none;
+    /* Riempimento da sinistra all'hover */
+    background: linear-gradient(90deg, var(--lavanda) 0 0) no-repeat 0 0 / 0% 100%;
+    transition: background-size 0.45s var(--ease);
+  }
+  .row:hover,
+  .row:focus-visible {
+    background-size: 100% 100%;
+    color: var(--grafite);
+  }
+  .row__n {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--viola);
+  }
+  .row__title {
+    flex: 1 1 340px;
+    font-family: var(--font-titoli);
+    font-weight: 400;
+    font-size: clamp(24px, 1rem + 1.4vw, 32px);
+    color: var(--viola-notte);
+  }
+  .row__text {
+    flex: 1 1 400px;
+    font-size: 16px;
+    color: var(--testo);
+  }
+  .row__arr {
+    font-size: 28px;
+    color: var(--viola);
+    transition: transform 0.3s;
+  }
+  .row:hover .row__arr {
+    transform: translateX(10px);
+  }
+  @media (max-width: 640px) {
+    .row {
+      gap: 8px 16px;
+      padding: 24px 8px;
+    }
+    .row__text {
+      flex-basis: 100%;
+      order: 4;
+    }
+  }
+</style>

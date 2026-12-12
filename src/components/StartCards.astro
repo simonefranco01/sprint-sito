@@ -1,0 +1,114 @@
+---
+// "Da dove parte?": ogni card apre il form già sul passaggio giusto.
+import { quoteHref, starts } from '../data/site';
+
+const icons: Record<string, string> = {
+  wrench:
+    'M21 7.5a5.5 5.5 0 0 1-7.3 5.2l-7.4 7.4a2.1 2.1 0 0 1-3-3l7.4-7.4A5.5 5.5 0 0 1 17.5 3l-3 3 .9 2.6 2.6.9Z',
+  nut: 'M12 2 20.66 7v10L12 22 3.34 17V7ZM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z',
+  ruler:
+    'M2 15.5 15.5 2 22 8.5 8.5 22ZM6.2 14.6l1.4 1.4 1-1-1.4-1.4ZM9.2 11.6l2 2 1-1-2-2ZM12.2 8.6l1.4 1.4 1-1-1.4-1.4ZM15.2 5.6l2 2 1-1-2-2Z',
+  file: 'M5 2h9l5 5v15H5ZM14 3.5V7h3.5Z',
+};
+---
+
+<section id="da-dove-parte" class="start section" data-motion aria-labelledby="start-title">
+  <div class="wrap">
+    <h2 id="start-title" class="h2 rv">Da dove parte?</h2>
+    <p class="lead rv start__lead">
+      Scelga il punto di partenza: il modulo si apre già sulla strada giusta. Non serve sapere nulla di stampa 3D.
+    </p>
+    <ul class="g4 start__list" role="list">
+      {
+        starts.map((s, i) => (
+          <li class="rv">
+            <a class="led card" href={`${quoteHref}?da=${s.key}`} data-event="cta_preventivo" data-pos={`card_${s.key}`}>
+              <div class="card__inner on-dark">
+                <svg class="card__icon float" style={`animation-delay:${i * 0.3}s`} width="44" height="44" viewBox="0 0 24 24" fill="#F2B300" aria-hidden="true">
+                  <path fill-rule="evenodd" d={icons[s.icon]} />
+                </svg>
+                <h3 class="card__title">{s.title}</h3>
+                <span class="card__text">{s.text}</span>
+                <span class="card__cta">
+                  {s.cta} <span aria-hidden="true">→</span>
+                </span>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .start {
+    position: relative;
+    background-color: var(--bianco);
+    background-image: linear-gradient(var(--lavanda) 1px, transparent 1px),
+      linear-gradient(90deg, var(--lavanda) 1px, transparent 1px);
+    background-size: 48px 48px;
+    animation: grid 6s linear infinite;
+  }
+  @keyframes grid {
+    to {
+      background-position: 48px 48px, 48px 48px;
+    }
+  }
+  .start .h2 {
+    margin-bottom: 12px;
+  }
+  .start__lead {
+    margin-bottom: 48px;
+  }
+  .start__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .start__list li {
+    display: flex;
+  }
+  .card {
+    flex: 1;
+    text-decoration: none;
+    transition: transform 0.3s var(--ease);
+  }
+  .card:hover,
+  .card:focus-visible {
+    transform: translateY(-8px);
+  }
+  .card__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 100%;
+    min-height: 250px;
+    padding: 32px 28px;
+    border-radius: 10px;
+    background: var(--viola);
+    color: var(--bianco);
+  }
+  .card__title {
+    margin: 0;
+    font-weight: 400;
+    font-family: var(--font-titoli);
+    font-size: 24px;
+    line-height: 1.15;
+  }
+  .card__text {
+    flex: 1;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--morbido-2);
+  }
+  .card__cta {
+    font-weight: 700;
+    color: var(--giallo);
+  }
+  @media (max-width: 960px) {
+    .card__inner {
+      min-height: 0;
+    }
+  }
+</style>

@@ -1,0 +1,79 @@
+---
+// Layout comune a tutte le pagine: head, SEO, header, footer, scorciatoie.
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
+import '@fontsource/archivo-black/latin-400.css';
+import archivoWoff2 from '@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2?url';
+import '../styles/global.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import QuickContacts from '../components/QuickContacts.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** true per /grazie e pagine da non indicizzare */
+  noindex?: boolean;
+  /** Dati strutturati aggiuntivi (es. FAQPage) */
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { title, description, noindex = false, jsonLd = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// Dati strutturati dell'attività: i contatti sono segnaposto finché Roberto non li fornisce.
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.name,
+  slogan: site.payoff,
+  description:
+    'Progettazione e realizzazione di componenti meccanici su misura, anche in stampa 3D: ricambi fuori produzione, prototipi funzionali, attrezzature, piccole serie.',
+  url: Astro.site?.toString(),
+  areaServed: { '@type': 'Country', name: 'Italia' },
+  founder: { '@type': 'Person', name: site.person, jobTitle: 'Progettista meccanico' },
+  telephone: site.phoneDisplay,
+  email: site.email,
+};
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#2B1470" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={archivoWoff2} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <!-- TODO: immagine Open Graph 1200×630 nei colori del brand -->
+
+    <script type="application/ld+json" set:html={JSON.stringify([business, ...jsonLd])} />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+    <div data-header-sentinel aria-hidden="true" style="position:absolute;top:0;height:24px;width:1px"></div>
+    <Header />
+    <main id="contenuto" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <QuickContacts />
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

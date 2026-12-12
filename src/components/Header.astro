@@ -1,0 +1,232 @@
+---
+import logoUrl from '../../assets/logo/logo_sf_violanotte.svg?url';
+import { nav, quoteHref, site } from '../data/site';
+
+const path = Astro.url.pathname;
+---
+
+<header class="header on-dark" data-header>
+  <div class="header__inner wrap">
+    <a class="brand" href="/" aria-label="Sprint by Roberto Spirlì, torna alla Home">
+      <img src={logoUrl} alt="" width="138" height="40" class="brand__logo" />
+      <span class="brand__name">{site.person}</span>
+    </a>
+
+    <nav class="nav" aria-label="Principale">
+      {
+        nav.map((item) => (
+          <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header__actions">
+      <a class="btn btn--yellow header__cta" href={quoteHref} data-event="cta_preventivo" data-pos="header">
+        <span class="cta-long">Richiedi un preventivo</span><span class="cta-short">Preventivo</span>
+      </a>
+      <button
+        class="menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="menu-mobile"
+        aria-label="Apri il menu"
+        data-menu-toggle
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="menu-mobile" class="menu-mobile" hidden>
+    <nav class="wrap" aria-label="Menu mobile">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      <div class="menu-mobile__contacts">
+        <a href={site.whatsappHref} data-event="whatsapp" data-pos="menu">Mandi una foto su WhatsApp</a>
+        <a href={site.phoneHref} data-event="telefono" data-pos="menu">Chiami {site.phoneDisplay}</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    color: var(--bianco);
+    transition: background-color 0.3s, box-shadow 0.3s;
+  }
+  .header.is-scrolled,
+  :global(body.menu-open) .header {
+    background: rgba(43, 20, 112, 0.94);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 0 rgba(201, 192, 238, 0.18);
+  }
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    transition: padding 0.3s;
+  }
+  .is-scrolled .header__inner {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .brand__logo {
+    height: 40px;
+    width: auto;
+  }
+  .brand__name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--bianco);
+    white-space: nowrap;
+  }
+
+  .nav {
+    display: flex;
+    gap: 28px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .nav a {
+    position: relative;
+    color: var(--bianco);
+    text-decoration: none;
+    padding: 6px 0;
+  }
+  .nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--giallo);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease);
+  }
+  .nav a:hover::after,
+  .nav a[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+
+  .header__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cta-short {
+    display: none;
+  }
+
+  .menu-btn {
+    display: none;
+    width: 48px;
+    height: 48px;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .menu-btn span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--bianco);
+    transition: transform 0.25s var(--ease), opacity 0.2s;
+  }
+  .menu-btn[aria-expanded='true'] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .menu-btn[aria-expanded='true'] span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-btn[aria-expanded='true'] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .menu-mobile {
+    border-top: 1px solid rgba(201, 192, 238, 0.18);
+    padding: 12px 0 28px;
+  }
+  .menu-mobile nav {
+    display: flex;
+    flex-direction: column;
+  }
+  .menu-mobile a {
+    color: var(--bianco);
+    text-decoration: none;
+    font-family: var(--font-titoli);
+    font-size: 26px;
+    padding: 12px 0;
+  }
+  .menu-mobile__contacts {
+    display: flex;
+    flex-direction: column;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(201, 192, 238, 0.18);
+  }
+  .menu-mobile__contacts a {
+    font-family: var(--font-testo);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--giallo);
+  }
+
+  @media (max-width: 960px) {
+    .nav {
+      display: none;
+    }
+    .menu-btn {
+      display: inline-flex;
+    }
+  }
+  @media (max-width: 480px) {
+    .header__inner {
+      gap: 12px;
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+    .brand {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+    }
+    .brand__logo {
+      height: 28px;
+    }
+    .brand__name {
+      font-size: 11px;
+    }
+    .cta-long {
+      display: none;
+    }
+    .cta-short {
+      display: inline;
+    }
+    .header__cta {
+      padding: 12px 16px;
+    }
+  }
+</style>

@@ -1,0 +1,179 @@
+---
+// "Come lavoro": l'ugello percorre la linea e la riempie di giallo, i passaggi si accendono in sequenza.
+import Nozzle from './Nozzle.astro';
+
+const steps = [
+  { title: 'Richiesta', text: 'Foto, misure e dove lavora il pezzo: carico, temperatura, ambiente.' },
+  { title: 'Progetto', text: 'Fattibilità, materiale e geometria. Preventivo scritto con limiti, tempi e costi.' },
+  { title: 'Pezzo', text: 'Verificato nelle misure, fotografato, spedito in tutta Italia.' },
+];
+---
+
+<section id="come" class="how on-dark" data-motion aria-labelledby="how-title">
+  <div class="floor" aria-hidden="true" style="opacity:.5"></div>
+  <div class="glow how__glow" aria-hidden="true"></div>
+  <div class="wrap how__wrap">
+    <h2 id="how-title" class="how__title rv">Come lavoro</h2>
+
+    <div class="track" aria-hidden="true">
+      <div class="track__fill"></div>
+      <div class="track__head"><Nozzle width={34} /></div>
+    </div>
+
+    <ol class="g3 steps" role="list">
+      {
+        steps.map((s, i) => (
+          <li class="rv">
+            <span class="step__n" style={`animation-delay:${i * 2}s`}>{i + 1}</span>
+            <h3 class="step__title">{s.title}</h3>
+            <p class="step__text">{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="limits rv">
+      <p class="limits__main">Se la stampa 3D non regge il carico o la temperatura, glielo dico prima del preventivo.</p>
+      <p class="limits__list">
+        Non realizzo: pezzi oltre [dimensione massima] · componenti oltre [temperatura] · componenti di sicurezza [da
+        confermare] · oggetti contraffatti o pericolosi.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .how {
+    position: relative;
+    overflow: hidden;
+    background: var(--viola);
+    color: var(--bianco);
+  }
+  .how__glow {
+    width: 460px;
+    height: 460px;
+    right: -100px;
+    top: -120px;
+    background: var(--morbido);
+    opacity: 0.22;
+    animation: drift2 16s ease-in-out infinite;
+  }
+  .how__wrap {
+    position: relative;
+    padding-top: var(--section-y);
+    padding-bottom: calc(var(--section-y) + 16px);
+  }
+  .how__title {
+    margin-bottom: 72px;
+    font-family: var(--font-titoli);
+    font-weight: 400;
+    font-size: clamp(2.5rem, 1.6rem + 2.6vw, 3.75rem);
+    line-height: 1.02;
+  }
+
+  /* Linea: riempimento con scaleX (solo transform) e ugello che la percorre */
+  .track {
+    position: relative;
+    height: 4px;
+    margin-bottom: 40px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .track__fill {
+    position: absolute;
+    inset: 0;
+    border-radius: 2px;
+    background: var(--giallo);
+    box-shadow: 0 0 16px 2px rgba(242, 179, 0, 0.7);
+    transform-origin: left;
+    animation: fill 6s linear infinite;
+  }
+  .track__head {
+    position: absolute;
+    inset: -46px 0 auto 0;
+    animation: head 6s linear infinite;
+  }
+  .track__head :global(svg) {
+    margin-left: -17px;
+  }
+  @keyframes fill {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes head {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  .steps {
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .step__n {
+    display: inline-flex;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-titoli);
+    font-size: 24px;
+    background: var(--viola-notte);
+    color: var(--morbido);
+    animation: step 6s linear infinite;
+  }
+  /* I passaggi si accendono in sequenza */
+  @keyframes step {
+    0%,
+    100% {
+      background: #2b1470;
+      color: #c9c0ee;
+      box-shadow: none;
+    }
+    10%,
+    30% {
+      background: #f2b300;
+      color: #1e1f21;
+      box-shadow: 0 0 28px 6px rgba(242, 179, 0, 0.55);
+    }
+  }
+  .step__title {
+    margin: 18px 0 8px;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .step__text {
+    font-size: 16px;
+    color: var(--morbido-2);
+  }
+
+  .limits {
+    margin-top: 72px;
+    padding: 32px;
+    border-radius: 12px;
+    background: rgba(43, 20, 112, 0.75);
+    border: 1px solid rgba(242, 179, 0, 0.5);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .limits__main {
+    font-size: clamp(19px, 1rem + 0.6vw, 24px);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .limits__list {
+    margin-top: 12px;
+    font-size: 15px;
+    color: var(--morbido-2);
+  }
+</style>

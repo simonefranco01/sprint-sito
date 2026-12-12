@@ -1,0 +1,22 @@
+---
+// Ugello della stampante (dal riferimento). Decorativo.
+interface Props {
+  width?: number;
+  class?: string;
+  blink?: boolean;
+}
+const { width = 70, class: className, blink = false } = Astro.props;
+const height = Math.round((width * 90) / 70);
+---
+
+<svg class={className} width={width} height={height} viewBox="0 0 70 90" aria-hidden="true" focusable="false">
+  <rect x="13" y="0" width="44" height="40" rx="3" fill="#FFFFFF"></rect>
+  <path d="M13 40h44L40 66H30Z" fill="#FFFFFF"></path>
+  <circle cx="35" cy="80" r={blink ? 5 : 6} fill="#F2B300" class={blink ? 'nozzle-blink' : undefined}></circle>
+</svg>
+
+<style>
+  .nozzle-blink {
+    animation: blink 1s infinite;
+  }
+</style>

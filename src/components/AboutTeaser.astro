@@ -1,0 +1,126 @@
+---
+// Anteprima di "Chi è Roberto". La foto vera arriverà da Roberto: per ora un riquadro segnaposto.
+---
+
+<section id="roberto" class="about section" data-motion aria-labelledby="about-title">
+  <div class="g2 wrap about__grid">
+    <div class="about__media rv">
+      <div class="led about__frame">
+        <div class="about__photo">[Foto di Roberto al banco o al CAD]</div>
+      </div>
+      <div class="badge badge--years" aria-hidden="true">
+        <p class="badge__big">20+</p>
+        <p class="badge__small">anni di progettazione</p>
+      </div>
+      <div class="badge badge--one" aria-hidden="true">Un solo interlocutore</div>
+    </div>
+    <div>
+      <h2 id="about-title" class="about__title rv">Parla con chi progetta e con chi realizza.</h2>
+      <p class="about__text rv">
+        Roberto Spirlì è progettista meccanico da oltre 20 anni. Segue ogni pezzo di persona, dal primo messaggio alla
+        spedizione.
+      </p>
+      <p class="about__values rv">Competente. Concreta. Affidabile.</p>
+      <p class="rv about__link"><a href="/roberto-spirli">La storia di Roberto <span aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__grid {
+    gap: 64px;
+    align-items: center;
+  }
+  .about__media {
+    position: relative;
+  }
+  .about__frame {
+    padding: 3px;
+    border-radius: 14px;
+  }
+  .about__photo {
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 4 / 5;
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--lavanda);
+    color: var(--viola);
+    font-size: 13px;
+  }
+  .badge {
+    position: absolute;
+    border-radius: 10px;
+    animation: float 4s ease-in-out infinite;
+  }
+  .badge p {
+    margin: 0;
+  }
+  .badge--years {
+    right: -20px;
+    top: 40px;
+    padding: 16px 20px;
+    background: var(--viola);
+    color: var(--bianco);
+    box-shadow: 0 20px 40px rgba(43, 20, 112, 0.35);
+  }
+  .badge__big {
+    font-family: var(--font-titoli);
+    font-size: 32px;
+    color: var(--giallo);
+  }
+  .badge__small {
+    margin-top: 2px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .badge--one {
+    left: -20px;
+    bottom: 60px;
+    padding: 14px 18px;
+    background: var(--bianco);
+    color: var(--viola-notte);
+    box-shadow: 0 20px 40px rgba(43, 20, 112, 0.25);
+    font-weight: 700;
+    font-size: 14px;
+    animation-duration: 4.5s;
+    animation-delay: 1s;
+  }
+  .about__title {
+    margin-bottom: 20px;
+    font-family: var(--font-titoli);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 1.4rem + 2.4vw, 3.25rem);
+    line-height: 1.04;
+    color: var(--viola);
+  }
+  .about__text {
+    margin-bottom: 32px;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+  .about__values {
+    font-family: var(--font-titoli);
+    font-size: clamp(22px, 1rem + 1vw, 28px);
+    line-height: 1.2;
+    color: var(--viola-notte);
+  }
+  .about__link {
+    margin-top: 32px;
+    font-weight: 700;
+    font-size: 17px;
+  }
+  @media (max-width: 960px) {
+    .about__media {
+      max-width: 440px;
+      margin: 0 auto;
+      width: calc(100% - 24px);
+    }
+    .badge--years {
+      right: -12px;
+    }
+    .badge--one {
+      left: -12px;
+    }
+  }
+</style>

@@ -1,0 +1,94 @@
+---
+import { homeFaq } from '../data/site';
+---
+
+<section id="faq" class="faq" data-motion aria-labelledby="faq-title">
+  <div class="g2 wrap section faq__grid">
+    <div>
+      <h2 id="faq-title" class="faq__title rv">Domande frequenti</h2>
+      <div class="nda rv on-dark">
+        <div class="scan nda__scan" aria-hidden="true"></div>
+        <h3 class="nda__title">I suoi disegni restano suoi.</h3>
+        <p class="nda__text">File usati solo per il suo pezzo. Accordo di riservatezza su richiesta, prima dell'invio.</p>
+        <a class="nda__link" href="/riservatezza">Scarichi l'NDA <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div>
+      {
+        homeFaq.map((f) => (
+          <details class="qa rv">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+      <p class="rv faq__all"><a href="/domande-frequenti">Tutte le domande <span aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    background: var(--lavanda);
+  }
+  .faq__grid {
+    gap: 64px;
+    align-items: start;
+  }
+  .faq__title {
+    margin-bottom: 32px;
+    font-family: var(--font-titoli);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 1.4rem + 2.4vw, 3.25rem);
+    line-height: 1.04;
+    color: var(--viola);
+  }
+  .nda {
+    position: relative;
+    overflow: hidden;
+    padding: 32px;
+    border-radius: 12px;
+    background: var(--viola);
+    color: var(--bianco);
+  }
+  .nda__scan {
+    animation-duration: 4s;
+  }
+  .nda__title {
+    margin-bottom: 10px;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .nda__text {
+    margin-bottom: 18px;
+    font-size: 16px;
+    color: var(--morbido-2);
+  }
+  .nda__link,
+  .nda__link:hover {
+    position: relative;
+    color: var(--giallo);
+    font-weight: 700;
+  }
+  .qa {
+    margin-bottom: 12px;
+    padding: 22px 24px;
+    border-radius: 10px;
+    background: var(--bianco);
+  }
+  .qa summary {
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--viola-notte);
+  }
+  .qa p {
+    margin-top: 12px;
+    font-size: 16px;
+    color: var(--testo);
+  }
+  .faq__all {
+    margin-top: 20px;
+    font-weight: 700;
+  }
+</style>
