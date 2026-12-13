@@ -26,7 +26,8 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          SITE_URL: https://simonefranco01.github.io
+          # Il profilo GitHub usa il dominio personale di Simone per le Pages
+          SITE_URL: https://simonefrancomarketing.it
           SITE_BASE: /sprint-sito
           # Anteprima con segnaposto: tutte le pagine in noindex.
           PUBLIC_PREVIEW: '1'
