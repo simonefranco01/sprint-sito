@@ -184,8 +184,10 @@ a:hover {
   text-decoration: none;
   transition: transform 0.25s var(--ease), background-color 0.25s;
 }
-.btn:hover {
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .btn:hover {
+    transform: translateY(-2px);
+  }
 }
 .btn--lg {
   padding: 20px 28px;
@@ -300,6 +302,12 @@ a:hover {
     animation: fade linear both;
     animation-timeline: view();
     animation-range: entry 0% cover 28%;
+  }
+  /* Su schermi piccoli il contenuto deve essere leggibile appena entra */
+  @media (max-width: 960px) {
+    .rv {
+      animation-range: entry 0% entry 80%;
+    }
   }
 }
 
@@ -440,11 +448,29 @@ a:hover {
   .marq--reverse {
     animation-duration: 50s;
   }
+  /* Effetti che ridisegnano grandi superfici a ogni fotogramma:
+     su telefono restano fermi (causano scatti e tremolii, soprattutto su iPhone). */
   .glow {
-    filter: blur(50px);
+    filter: blur(40px);
+    animation: none !important;
+    will-change: auto;
   }
   .glow--extra {
     display: none;
+  }
+  .floor {
+    animation: none;
+  }
+  .scan {
+    display: none;
+  }
+  .led {
+    animation: none;
+    background: linear-gradient(135deg, var(--viola) 0%, var(--morbido) 45%, var(--giallo) 70%, var(--viola) 100%);
+  }
+  .btn--ghost {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 

@@ -1,7 +1,7 @@
 ---
 import { u } from '../utils/url';
 // Elenco dei servizi con la scritta "Servizi" gigante che scorre dietro.
-import { services } from '../data/site';
+import { complementaryService, services } from '../data/site';
 ---
 
 <section id="servizi" class="services section" data-motion aria-labelledby="services-title">
@@ -26,6 +26,10 @@ import { services } from '../data/site';
         ))
       }
     </ul>
+    <p class="services__extra rv">
+      Vuole introdurre la stampa 3D nella sua attività?
+      <a href={u(`/servizi#${complementaryService.id}`)}>{complementaryService.title} <span aria-hidden="true">→</span></a>
+    </p>
   </div>
 </section>
 
@@ -33,6 +37,7 @@ import { services } from '../data/site';
   .services {
     position: relative;
     overflow: hidden;
+    overflow: clip;
   }
   .services__ghost {
     position: absolute;
@@ -40,6 +45,7 @@ import { services } from '../data/site';
     left: 0;
     right: 0;
     overflow: hidden;
+    overflow: clip;
     pointer-events: none;
   }
   .services__ghost .marq {
@@ -66,6 +72,14 @@ import { services } from '../data/site';
     padding: 0;
     list-style: none;
     border-top: 3px solid var(--viola);
+  }
+  .services__extra {
+    margin-top: 28px;
+    font-size: 16px;
+    color: var(--testo);
+  }
+  .services__extra a {
+    font-weight: 700;
   }
   .row {
     display: flex;
@@ -108,17 +122,31 @@ import { services } from '../data/site';
     color: var(--viola);
     transition: transform 0.3s;
   }
-  .row:hover .row__arr {
-    transform: translateX(10px);
+  @media (hover: hover) {
+    .row:hover .row__arr {
+      transform: translateX(10px);
+    }
   }
   @media (max-width: 640px) {
     .row {
-      gap: 8px 16px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px 16px;
       padding: 24px 8px;
     }
+    .row__n {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .row__arr {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: center;
+      font-size: 24px;
+    }
+    .row__title,
     .row__text {
-      flex-basis: 100%;
-      order: 4;
+      grid-column: 1;
     }
   }
 </style>

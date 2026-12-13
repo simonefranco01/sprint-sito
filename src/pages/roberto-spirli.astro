@@ -12,10 +12,11 @@ const person = {
   worksFor: { '@type': 'ProfessionalService', name: site.name },
 };
 
+// Dal documento di Roberto (dicembre 2026): SP di Spirlì + PRINT; il nome richiama anche rapidità ed efficienza.
 const nameParts = [
-  { part: 'S', word: 'Spirlì', text: 'Il cognome di Roberto apre la parola: dietro ogni pezzo c’è una persona.' },
-  { part: 'print', word: 'Print', text: 'La stampa, strato su strato: lo strumento, non il fine.' },
-  { part: 'Sprint', word: 'Sprint', text: 'L’efficienza di chi arriva dritto alla soluzione.' },
+  { word: 'SP', text: 'Le prime lettere di Spirlì, il cognome di Roberto: dietro ogni pezzo c’è una persona.' },
+  { word: 'PRINT', text: 'La stampa 3D: uno degli strumenti con cui il progetto diventa pezzo.' },
+  { word: 'Sprint', text: 'Insieme richiamano rapidità, concretezza ed efficienza: arrivare dritti alla soluzione.' },
 ];
 ---
 
@@ -75,7 +76,7 @@ const nameParts = [
   <section class="section" data-motion aria-labelledby="name-title">
     <div class="wrap">
       <h2 id="name-title" class="h2 rv">Perché si chiama Sprint</h2>
-      <p class="lead rv name__lead">Il nome unisce tre parole.</p>
+      <p class="lead rv name__lead">SP di Spirlì più PRINT, la stampa: un nome che dice anche come lavoro.</p>
       <ul class="g3 name__list" role="list">
         {
           nameParts.map((n) => (

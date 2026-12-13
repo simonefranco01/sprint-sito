@@ -7,6 +7,9 @@ Istruzioni di progetto per Claude Code. Leggile tutte prima di scrivere codice.
 Roberto Spirlì, progettista meccanico con oltre 20 anni di esperienza, avvia un'attività propria: progetta e realizza componenti meccanici su misura, anche in stampa 3D. Lavora con tutta Italia, a distanza, spedendo i pezzi.
 
 - **Servizi (solo questi, sono confermati):** ricambi fuori produzione o difficili da reperire; prototipi funzionali; attrezzature, dime, supporti e utensili; piccole serie; progettazione o modifica di componenti.
+- **Servizio complementare (confermato da Roberto, dicembre 2026):** accompagnamento alla stampa 3D per chi vuole introdurla nella propria attività (fattibilità, progetto o adattamento del componente, primi prototipi, scelta di tecnologia, macchina e materiali). È un'estensione dell'offerta, non il centro del brand: niente "scuola" o "corsi", niente consulenza per vendere stampanti. Sta in /servizi#accompagnamento, non nella lista principale della Home.
+- **Posizionamento (documento di Roberto):** Sprint progetta e realizza soluzioni meccaniche su misura. La stampa 3D è uno degli strumenti. La competenza progettuale è il valore.
+- **Nome:** SP di Spirlì + PRINT; richiama anche rapidità, concretezza ed efficienza.
 - **Da NON mettere nel sito finché Roberto non conferma:** scansione 3D, lavorazioni CNC tramite partner, ritiro o consegna di persona, consegna del solo file CAD.
 - **Clienti:** aziende, uffici tecnici, manutentori, automazione, artigiani, studi tecnici. In secondo piano privati con esigenze concrete.
 - **Il cliente può partire da:** un problema, il pezzo rotto o un campione, un disegno o uno schizzo, un file 3D.

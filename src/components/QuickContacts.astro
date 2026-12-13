@@ -3,7 +3,7 @@
 import { site } from '../data/site';
 ---
 
-<div class="quick on-dark">
+<div class="quick on-dark" data-quick>
   <a class="quick__btn quick__wa" href={site.whatsappHref} data-event="whatsapp" data-pos="flottante">
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
       <path
@@ -58,6 +58,18 @@ import { site } from '../data/site';
   }
   .quick__tel {
     padding: 0;
+  }
+  /* Su mobile compaiono solo dopo l'apertura della pagina e spariscono
+     quando sono già visibili i pulsanti grandi o il footer (site.ts). */
+  @media (max-width: 960px) {
+    .quick {
+      transition: opacity 0.3s, transform 0.3s var(--ease), visibility 0.3s;
+    }
+    .quick.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(16px);
+    }
   }
   @media (max-width: 640px) {
     .quick__label {

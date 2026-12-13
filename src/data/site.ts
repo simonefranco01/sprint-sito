@@ -33,7 +33,7 @@ export const starts = [
   {
     key: 'problema',
     title: 'Ho solo un problema',
-    text: 'Un pezzo manca, si rompe o va inventato.',
+    text: 'Un pezzo manca, si rompe o va inventato. Anche solo un’idea o un’esigenza in produzione.',
     cta: 'Inizi da qui',
     icon: 'wrench',
   },
@@ -88,6 +88,14 @@ export const services = [
     text: 'Un componente nuovo o la modifica di uno esistente, con le scelte tecniche spiegate.',
   },
 ] as const;
+
+/** Servizio complementare (indicazioni di Roberto, dicembre 2026):
+ *  un'estensione dell'offerta, non il centro del brand. Non entra nella lista principale. */
+export const complementaryService = {
+  id: 'accompagnamento',
+  title: 'Accompagnamento alla stampa 3D',
+  text: 'Per chi vuole introdurre la stampa 3D nella propria attività: fattibilità, progetto, primi prototipi e scelta della tecnologia.',
+};
 
 /** Domande mostrate in Home (le altre sono in /domande-frequenti). */
 export const homeFaq = [
@@ -172,6 +180,10 @@ export const faq: { q: string; a: string; pending?: boolean }[] = [
     q: 'Si può copiare un ricambio fuori produzione?',
     a: '[Testo da far controllare a un legale: niente marchi, niente componenti di sicurezza]',
     pending: true,
+  },
+  {
+    q: 'Mi aiuta a scegliere una stampante 3D o a iniziare a usarla?',
+    a: 'Sì, come servizio complementare: valuto se il suo pezzo si può fare in stampa 3D, la aiuto a scegliere tecnologia, macchina e materiali e, se lo desidera, la accompagno nei primi lavori.',
   },
   {
     q: 'Quando la stampa 3D non è la soluzione giusta?',

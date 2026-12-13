@@ -70,7 +70,22 @@ if (toggle && menu) {
   });
 }
 
-/* 5. Clic da misurare: preventivo (con posizione), WhatsApp, telefono, NDA. */
+/* 5. Pulsanti fissi WhatsApp/telefono: nascosti finché si vede l'apertura della pagina
+   e quando sono visibili il footer o l'invito finale (che hanno già gli stessi pulsanti). */
+const quick = document.querySelector<HTMLElement>('[data-quick]');
+const first = document.querySelector<HTMLElement>('main > section:first-child');
+const ends = [...document.querySelectorAll<HTMLElement>('.final, footer')];
+if (quick && first && 'IntersectionObserver' in window) {
+  const visible = new Set<Element>();
+  const update = () => quick.classList.toggle('is-hidden', visible.size > 0);
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? visible.add(e.target) : visible.delete(e.target);
+    update();
+  });
+  [first, ...ends].forEach((el) => io.observe(el));
+}
+
+/* 6. Clic da misurare: preventivo (con posizione), WhatsApp, telefono, NDA. */
 document.addEventListener('click', (e) => {
   const el = (e.target as HTMLElement).closest<HTMLElement>('[data-event]');
   if (el) track(el.dataset.event!, { posizione: el.dataset.pos ?? '' });

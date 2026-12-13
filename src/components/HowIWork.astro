@@ -46,6 +46,7 @@ const steps = [
   .how {
     position: relative;
     overflow: hidden;
+    overflow: clip;
     background: var(--viola);
     color: var(--bianco);
   }
@@ -175,5 +176,64 @@ const steps = [
     margin-top: 12px;
     font-size: 15px;
     color: var(--morbido-2);
+  }
+
+  /* Su mobile i passaggi sono uno sotto l'altro: la linea diventa verticale */
+  @media (max-width: 960px) {
+    .how__title {
+      margin-bottom: 48px;
+    }
+    .track {
+      display: none;
+    }
+    .steps {
+      position: relative;
+      gap: 36px;
+    }
+    .steps::before,
+    .steps::after {
+      content: '';
+      position: absolute;
+      left: 26px;
+      top: 28px;
+      bottom: 28px;
+      width: 4px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .steps::after {
+      background: var(--giallo);
+      box-shadow: 0 0 12px 1px rgba(242, 179, 0, 0.6);
+      transform-origin: top;
+      animation: fillY 6s linear infinite;
+    }
+    .steps li {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      column-gap: 20px;
+    }
+    .step__n {
+      grid-row: 1 / span 2;
+    }
+    .step__title {
+      margin: 12px 0 6px;
+    }
+    .limits {
+      margin-top: 48px;
+      padding: 24px;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background: var(--viola-notte);
+    }
+  }
+  @keyframes fillY {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
   }
 </style>

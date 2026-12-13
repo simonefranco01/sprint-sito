@@ -13,7 +13,7 @@ import { quoteHref, site } from '../data/site';
   <div class="hero__grid g2 wrap">
     <div class="hero__text">
       <p class="eyebrow">
-        <span class="eyebrow__dot" aria-hidden="true"></span>Progettazione meccanica · stampa 3D
+        <span class="eyebrow__dot" aria-hidden="true"></span>Progettazione meccanica · componenti su misura
       </p>
       <h1 id="hero-title" class="hero__title display">
         <span class="line"><span style="animation-delay:.15s">Dal problema</span></span>
@@ -23,7 +23,7 @@ import { quoteHref, site } from '../data/site';
         Progetto e realizzo componenti meccanici su misura: ricambi fuori produzione, prototipi funzionali,
         attrezzature e piccole serie, anche in stampa 3D.
       </p>
-      <p class="hero__sub">Oltre 20 anni di progettazione meccanica, anche per un solo pezzo.</p>
+      <p class="hero__sub">Oltre 20 anni di progettazione meccanica, anche per un solo pezzo. La stampa 3D è uno degli strumenti: il valore è la progettazione.</p>
       <div class="hero__ctas">
         <a class="btn btn--yellow btn--lg btn--pulse" href={`${quoteHref}?da=problema`} data-event="cta_preventivo" data-pos="hero">
           Mi descriva il problema
@@ -70,6 +70,7 @@ import { quoteHref, site } from '../data/site';
   .hero {
     position: relative;
     overflow: hidden;
+    overflow: clip;
     background: var(--viola-notte);
     color: var(--bianco);
     min-height: 900px;
@@ -149,6 +150,7 @@ import { quoteHref, site } from '../data/site';
   .line {
     display: block;
     overflow: hidden;
+    overflow: clip;
     /* margine interno per non tagliare le discendenti */
     padding-bottom: 0.04em;
   }
@@ -304,6 +306,16 @@ import { quoteHref, site } from '../data/site';
     }
     .cube-scale {
       transform: scale(0.72);
+    }
+    /* Strati fermi e alone statico: resta solo la rotazione del cubo */
+    .face {
+      animation: none;
+    }
+    .cube-glow {
+      animation: none;
+    }
+    .hero__visual {
+      margin-top: -24px;
     }
   }
   @media (max-width: 480px) {

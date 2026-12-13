@@ -16,7 +16,7 @@ const icons: Record<string, string> = {
   <div class="wrap">
     <h2 id="start-title" class="h2 rv">Da dove parte?</h2>
     <p class="lead rv start__lead">
-      Scelga il punto di partenza: il modulo si apre già sulla strada giusta. Non serve sapere nulla di stampa 3D.
+      Scelga il punto di partenza: il modulo si apre già sulla strada giusta. Non serve un modello 3D pronto, né sapere nulla di stampa 3D.
     </p>
     <ul class="g4 start__list" role="list">
       {
@@ -74,9 +74,13 @@ const icons: Record<string, string> = {
     text-decoration: none;
     transition: transform 0.3s var(--ease);
   }
-  .card:hover,
   .card:focus-visible {
     transform: translateY(-8px);
+  }
+  @media (hover: hover) {
+    .card:hover {
+      transform: translateY(-8px);
+    }
   }
   .card__inner {
     display: flex;
@@ -109,6 +113,9 @@ const icons: Record<string, string> = {
   @media (max-width: 960px) {
     .card__inner {
       min-height: 0;
+    }
+    .start {
+      animation: none;
     }
   }
 </style>

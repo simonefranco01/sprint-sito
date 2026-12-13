@@ -196,6 +196,12 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   }
 
   @media (max-width: 960px) {
+    .header.is-scrolled,
+    :global(body.menu-open) .header {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background: var(--viola-notte);
+    }
     .nav {
       display: none;
     }

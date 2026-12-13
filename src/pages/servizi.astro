@@ -52,6 +52,16 @@ const sections = [
     gets: ['Il componente progettato e realizzato', 'Le scelte tecniche spiegate'],
     limit: 'Se il pezzo richiede calcoli o certificazioni che non posso fornire, glielo dico prima del preventivo.',
   },
+  {
+    id: 'accompagnamento',
+    extra: true,
+    title: 'Accompagnamento alla stampa 3D',
+    problem: 'Vorrei produrre un mio particolare in stampa 3D, o introdurla nella mia attività, ma non so se si può fare né da dove cominciare.',
+    does: "Parto da una consulenza iniziale e da una valutazione di fattibilità. Se serve, progetto o adatto il componente alla stampa 3D, realizzo i primi prototipi e la aiuto a scegliere tecnologia, macchina e materiali. Se lo desidera, la accompagno nell'avvio finché potrà proseguire in autonomia.",
+    from: ["Un'idea o un particolare da produrre", 'Un modello CAD da adattare alla stampa 3D', "L'intenzione di acquistare una stampante"],
+    gets: ['Una valutazione di fattibilità chiara', 'Il componente progettato o adattato e i primi prototipi', 'Indicazioni su tecnologia, macchina e materiali adatti al suo lavoro'],
+    limit: 'È il supporto di un progettista, non un corso e non una consulenza per vendere stampanti. [Modalità e durata da confermare con Roberto.]',
+  },
 ];
 ---
 
@@ -62,19 +72,23 @@ const sections = [
   <PageHero
     eyebrow="Servizi"
     title="Cinque modi di arrivare dal problema al pezzo."
-    lead="Per ogni servizio: cosa faccio, da cosa si può partire, cosa riceve e dove la stampa 3D non basta."
+    lead="Progetto e realizzo soluzioni meccaniche su misura: la stampa 3D è uno degli strumenti. Per ogni servizio: cosa faccio, da cosa si può partire, cosa riceve e dove la stampa 3D non basta."
   >
     <nav class="jump" aria-label="Servizi in questa pagina">
-      {sections.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
+      {sections.map((s) => <a href={`#${s.id}`} class:list={{ 'jump--extra': s.extra }}>{s.title}</a>)}
     </nav>
   </PageHero>
 
   {
     sections.map((s, i) => (
-      <section id={s.id} class:list={['svc section', { 'svc--alt': i % 2 === 1 }]} data-motion aria-labelledby={`${s.id}-title`}>
+      <section id={s.id} class:list={['svc section', { 'svc--alt': i % 2 === 1, 'svc--extra': s.extra }]} data-motion aria-labelledby={`${s.id}-title`}>
         <div class="wrap svc__grid">
           <div class="svc__head">
-            <span class="svc__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            {s.extra ? (
+              <span class="svc__n svc__n--extra">Servizio complementare</span>
+            ) : (
+              <span class="svc__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            )}
             <h2 id={`${s.id}-title`} class="svc__title rv">{s.title}</h2>
             <p class="svc__problem rv">«{s.problem}»</p>
           </div>
@@ -100,7 +114,7 @@ const sections = [
             </div>
             <p class="rv">
               <a class="btn btn--yellow btn--lg" href={`${quoteHref}?servizio=${s.id}`} data-event="cta_preventivo" data-pos={`servizi_${s.id}`}>
-                Chieda un preventivo per {s.title.toLowerCase()}
+                Chieda un preventivo per {s.title.charAt(0).toLowerCase() + s.title.slice(1)}
               </a>
             </p>
           </div>
@@ -139,6 +153,20 @@ const sections = [
   .svc {
     scroll-margin-top: 72px;
   }
+  .jump .jump--extra {
+    border-style: dashed;
+  }
+  /* Il servizio complementare è separato dai cinque principali */
+  .svc--extra {
+    border-top: 3px dashed var(--morbido);
+  }
+  .svc__n--extra {
+    font-family: var(--font-testo);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
   .svc--alt {
     background: var(--lavanda);
   }
@@ -162,9 +190,11 @@ const sections = [
   .svc__title {
     font-family: var(--font-titoli);
     font-weight: 400;
-    font-size: clamp(2.25rem, 1.4rem + 2.4vw, 3.25rem);
+    font-size: clamp(1.75rem, 1rem + 3.2vw, 3.25rem);
     line-height: 1.04;
     color: var(--viola-notte);
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
   .svc__problem {
     margin-top: 24px;

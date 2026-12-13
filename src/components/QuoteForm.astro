@@ -3,10 +3,10 @@ import { u } from '../utils/url';
 // Modulo "Richiedi un preventivo" in 4 passaggi.
 // Senza JavaScript i passaggi sono tutti visibili, uno sotto l'altro, con la validazione del browser.
 // Con JavaScript (quote-form.ts) diventa un percorso a passaggi con barra di avanzamento.
-import { quoteForm, services, site, starts } from '../data/site';
+import { complementaryService, quoteForm, services, site, starts } from '../data/site';
 
 const steps = ['Da dove parte', 'Il pezzo', 'Foto e file', 'Contatti'];
-const serviceMap = Object.fromEntries(services.map((s) => [s.id, s.title]));
+const serviceMap = Object.fromEntries([...services, complementaryService].map((s) => [s.id, s.title]));
 ---
 
 <form

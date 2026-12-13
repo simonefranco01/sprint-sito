@@ -24,18 +24,54 @@ const points = [
           ))
         }
       </ol>
+      <p class="positioning rv">
+        Sprint progetta e realizza soluzioni meccaniche su misura. La stampa 3D è uno degli strumenti.
+        <strong>La competenza progettuale è il valore.</strong>
+      </p>
     </div>
 
     <figure class="drawing rv">
-      <svg viewBox="0 0 480 380" role="img" aria-label="Disegno tecnico di una staffa con quote">
-        <path class="d d0" d="M80 300V120h120v60h200v120Z" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="900"></path>
-        <circle class="d d1" cx="140" cy="170" r="22" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="900"></circle>
-        <circle class="d d2" cx="330" cy="240" r="16" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="900"></circle>
-        <path class="d d3" d="M80 340H400M80 330v20M400 330v20" stroke="#C9C0EE" stroke-width="1.5" stroke-dasharray="900"></path>
-        <text x="240" y="335" text-anchor="middle" font-family="Inter,Arial" font-size="13" font-weight="600" fill="#C9C0EE">[QUOTA REALE] MM</text>
-        <path class="d d4" d="M40 120V300M30 120h20M30 300h20" stroke="#C9C0EE" stroke-width="1.5" stroke-dasharray="900"></path>
-        <g class="cross"><path d="M140 136v68M106 170h68" stroke="#F2B300" stroke-width="2"></path></g>
-        <text x="176" y="140" font-family="Inter,Arial" font-size="13" font-weight="600" fill="#F2B300">Ø [DA ROBERTO]</text>
+      <svg viewBox="0 0 480 380" role="img" aria-label="Disegno tecnico di una staffa, con assi dei fori e quote">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 1 10 5 0 9Z" fill="#C9C0EE"></path>
+          </marker>
+        </defs>
+
+        <!-- Assi dei fori (tratto e punto) -->
+        <g class="axes" stroke="#C9C0EE" stroke-width="1" stroke-dasharray="10 4 2 4">
+          <path d="M112 150h56M140 122v56"></path>
+          <path d="M326 240h48M350 216v48"></path>
+        </g>
+
+        <!-- Contorno della staffa e fori: si disegnano e restano -->
+        <path class="d d0" pathLength="1" d="M96 290V110h94v80h210v100Z" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"></path>
+        <circle class="d d1" pathLength="1" cx="140" cy="150" r="17" fill="none" stroke="#FFFFFF" stroke-width="3"></circle>
+        <circle class="d d2" pathLength="1" cx="350" cy="240" r="13" fill="none" stroke="#FFFFFF" stroke-width="3"></circle>
+
+        <!-- Quote -->
+        <g class="dims" stroke="#C9C0EE" stroke-width="1.25" fill="none">
+          <path d="M96 296v46M400 296v46"></path>
+          <path d="M100 334h296" marker-start="url(#arr)" marker-end="url(#arr)"></path>
+          <path d="M90 110H46M90 290H46"></path>
+          <path d="M54 114v172" marker-start="url(#arr)" marker-end="url(#arr)"></path>
+          <path d="M152 138 186 96h44"></path>
+        </g>
+        <g class="labels" font-family="Inter, Arial, sans-serif" font-weight="700">
+          <rect x="236" y="323" width="24" height="22" fill="#2B1470"></rect>
+          <text x="248" y="339" text-anchor="middle" font-size="14" fill="#FFFFFF">A</text>
+          <rect x="43" y="189" width="22" height="24" fill="#2B1470"></rect>
+          <text x="54" y="206" text-anchor="middle" font-size="14" fill="#FFFFFF">B</text>
+          <text x="192" y="90" font-size="14" fill="#F2B300">Ø d</text>
+        </g>
+
+        <!-- Punto di controllo sul centro del foro -->
+        <circle class="probe" cx="140" cy="150" r="4" fill="#F2B300"></circle>
+
+        <!-- Cartiglio -->
+        <g class="labels" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="1.2" fill="#C9C0EE">
+          <text x="400" y="62" text-anchor="end">STAFFA · TAV. 01</text>
+        </g>
       </svg>
       <figcaption>Ogni pezzo nasce da un progetto, non da un file scaricato</figcaption>
     </figure>
@@ -64,6 +100,19 @@ const points = [
     list-style: none;
     display: grid;
     gap: 24px;
+  }
+  .positioning {
+    margin-top: 36px;
+    padding: 20px 22px;
+    border-left: 4px solid var(--giallo);
+    background: var(--bianco);
+    border-radius: 0 10px 10px 0;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--testo);
+  }
+  .positioning strong {
+    color: var(--viola-notte);
   }
   .point {
     display: flex;
@@ -100,24 +149,76 @@ const points = [
     width: 100%;
     height: auto;
   }
+  /* Il contorno si disegna, resta, poi sfuma e ricomincia */
   .d {
-    animation: draw 7s ease-in-out infinite;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: trace 9s var(--ease) infinite;
   }
   .d1 {
-    animation-delay: 0.4s;
+    animation-delay: 0.5s;
   }
   .d2 {
-    animation-delay: 0.6s;
-  }
-  .d3 {
     animation-delay: 0.8s;
   }
-  .d4 {
-    animation-delay: 1s;
+  .axes,
+  .dims,
+  .labels {
+    animation: appear 9s ease infinite;
   }
-  .cross {
-    transform-origin: 140px 170px;
-    animation: rot 8s linear infinite;
+  .axes {
+    animation-delay: 0.3s;
+  }
+  .dims {
+    animation-delay: 1.2s;
+  }
+  .labels {
+    animation-delay: 1.6s;
+  }
+  .probe {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: probe 2.4s ease-in-out infinite;
+  }
+  @keyframes trace {
+    0% {
+      stroke-dashoffset: 1;
+      opacity: 1;
+    }
+    35%,
+    85% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+  @keyframes appear {
+    0%,
+    20% {
+      opacity: 0;
+    }
+    35%,
+    85% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes probe {
+    50% {
+      transform: scale(1.8);
+      opacity: 0.5;
+    }
+  }
+  /* Movimento ridotto: disegno completo e fermo */
+  @media (prefers-reduced-motion: reduce) {
+    .d {
+      stroke-dashoffset: 0;
+    }
   }
   figcaption {
     margin-top: 12px;
