@@ -1,4 +1,5 @@
 ---
+import { u } from '../utils/url';
 // Modulo "Richiedi un preventivo" in 4 passaggi.
 // Senza JavaScript i passaggi sono tutti visibili, uno sotto l'altro, con la validazione del browser.
 // Con JavaScript (quote-form.ts) diventa un percorso a passaggi con barra di avanzamento.
@@ -182,12 +183,12 @@ const serviceMap = Object.fromEntries(services.map((s) => [s.id, s.title]));
 
     <label class="qf-check">
       <input type="checkbox" name="nda" value="si" />
-      <span>Vorrei firmare un accordo di riservatezza prima di inviare i file. <a href="/riservatezza">Come tratto i file</a></span>
+      <span>Vorrei firmare un accordo di riservatezza prima di inviare i file. <a href={u('/riservatezza')}>Come tratto i file</a></span>
     </label>
 
     <label class="qf-check">
       <input type="checkbox" name="privacy" value="si" required aria-describedby="err-privacy" />
-      <span>Ho letto l'<a href="/privacy">informativa privacy</a> e acconsento al trattamento dei dati per ricevere il preventivo. <span class="qf-req">obbligatorio</span></span>
+      <span>Ho letto l'<a href={u('/privacy')}>informativa privacy</a> e acconsento al trattamento dei dati per ricevere il preventivo. <span class="qf-req">obbligatorio</span></span>
     </label>
     <p class="qf-error" id="err-privacy" data-error-for="privacy" hidden></p>
 

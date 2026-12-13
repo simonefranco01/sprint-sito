@@ -1,4 +1,5 @@
 ---
+import { u } from '../utils/url';
 import logoUrl from '../../assets/logo/logo_sf_violanotte.svg?url';
 import { nav, quoteHref, site } from '../data/site';
 
@@ -7,7 +8,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 <header class="header on-dark" data-header>
   <div class="header__inner wrap">
-    <a class="brand" href="/" aria-label="Sprint by Roberto Spirlì, torna alla Home">
+    <a class="brand" href={u('/')} aria-label="Sprint by Roberto Spirlì, torna alla Home">
       <img src={logoUrl} alt="" width="138" height="40" class="brand__logo" />
       <span class="brand__name">{site.person}</span>
     </a>

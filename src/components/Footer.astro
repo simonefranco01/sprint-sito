@@ -1,4 +1,5 @@
 ---
+import { u } from '../utils/url';
 import logoUrl from '../../assets/logo/logo_sf_grafite.svg?url';
 import { quoteHref, site } from '../data/site';
 const year = new Date().getFullYear();
@@ -14,9 +15,9 @@ const year = new Date().getFullYear();
     </div>
     <nav aria-label="Pagine del sito">
       <p class="footer__title">Sito</p>
-      <a href="/servizi">Servizi</a>
-      <a href="/roberto-spirli">Chi è Roberto</a>
-      <a href="/domande-frequenti">FAQ</a>
+      <a href={u('/servizi')}>Servizi</a>
+      <a href={u('/roberto-spirli')}>Chi è Roberto</a>
+      <a href={u('/domande-frequenti')}>FAQ</a>
       <a href={quoteHref} data-event="cta_preventivo" data-pos="footer">Richiedi un preventivo</a>
     </nav>
     <div>
@@ -28,12 +29,12 @@ const year = new Date().getFullYear();
     </div>
     <nav aria-label="Note legali">
       <p class="footer__title">Note legali</p>
-      <a href="/privacy">Privacy policy</a>
-      <a href="/cookie">Cookie policy</a>
-      <a href="/riservatezza">Riservatezza dei file</a>
-      <a href="/note-legali">Note legali</a>
+      <a href={u('/privacy')}>Privacy policy</a>
+      <a href={u('/cookie')}>Cookie policy</a>
+      <a href={u('/riservatezza')}>Riservatezza dei file</a>
+      <a href={u('/note-legali')}>Note legali</a>
       <!-- Da collegare al gestore del consenso quando sarà scelto lo strumento di statistica -->
-      <a href="/cookie#gestisci">Gestisci i cookie</a>
+      <a href={u('/cookie#gestisci')}>Gestisci i cookie</a>
     </nav>
   </div>
   <div class="wrap footer__legal">

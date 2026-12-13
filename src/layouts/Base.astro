@@ -1,4 +1,5 @@
 ---
+import { u } from '../utils/url';
 // Layout comune a tutte le pagine: head, SEO, header, footer, scorciatoie.
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-600.css';
@@ -23,6 +24,8 @@ interface Props {
 
 const { title, description, noindex = false, jsonLd = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// Anteprima pubblica con segnaposto: nessuna pagina va indicizzata.
+const isPreview = import.meta.env.PUBLIC_PREVIEW === '1';
 
 // Dati strutturati dell'attività: i contatti sono segnaposto finché Roberto non li fornisce.
 const business = {
@@ -49,9 +52,9 @@ const business = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    {(noindex || isPreview) && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#2B1470" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
     <link rel="preload" href={archivoWoff2} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />

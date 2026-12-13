@@ -1,4 +1,5 @@
 ---
+import { u } from '../utils/url';
 import { homeFaq } from '../data/site';
 ---
 
@@ -10,7 +11,7 @@ import { homeFaq } from '../data/site';
         <div class="scan nda__scan" aria-hidden="true"></div>
         <h3 class="nda__title">I suoi disegni restano suoi.</h3>
         <p class="nda__text">File usati solo per il suo pezzo. Accordo di riservatezza su richiesta, prima dell'invio.</p>
-        <a class="nda__link" href="/riservatezza">Scarichi l'NDA <span aria-hidden="true">→</span></a>
+        <a class="nda__link" href={u('/riservatezza')}>Scarichi l'NDA <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <div>
@@ -22,7 +23,7 @@ import { homeFaq } from '../data/site';
           </details>
         ))
       }
-      <p class="rv faq__all"><a href="/domande-frequenti">Tutte le domande <span aria-hidden="true">→</span></a></p>
+      <p class="rv faq__all"><a href={u('/domande-frequenti')}>Tutte le domande <span aria-hidden="true">→</span></a></p>
     </div>
   </div>
 </section>

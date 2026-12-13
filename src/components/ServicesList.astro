@@ -1,4 +1,5 @@
 ---
+import { u } from '../utils/url';
 // Elenco dei servizi con la scritta "Servizi" gigante che scorre dietro.
 import { services } from '../data/site';
 ---
@@ -15,7 +16,7 @@ import { services } from '../data/site';
       {
         services.map((s, i) => (
           <li class="rv">
-            <a class="row" href={`/servizi#${s.id}`}>
+            <a class="row" href={u(`/servizi#${s.id}`)}>
               <span class="row__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <h3 class="row__title">{s.title}</h3>
               <p class="row__text">{s.text}</p>

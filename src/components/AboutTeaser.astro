@@ -1,4 +1,5 @@
 ---
+import { u } from '../utils/url';
 // Anteprima di "Chi è Roberto". La foto vera arriverà da Roberto: per ora un riquadro segnaposto.
 ---
 
@@ -21,7 +22,7 @@
         spedizione.
       </p>
       <p class="about__values rv">Competente. Concreta. Affidabile.</p>
-      <p class="rv about__link"><a href="/roberto-spirli">La storia di Roberto <span aria-hidden="true">→</span></a></p>
+      <p class="rv about__link"><a href={u('/roberto-spirli')}>La storia di Roberto <span aria-hidden="true">→</span></a></p>
     </div>
   </div>
 </section>

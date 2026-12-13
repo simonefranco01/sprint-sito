@@ -1,4 +1,5 @@
 ---
+import { u } from '../utils/url';
 import TextPage from '../layouts/TextPage.astro';
 import { quoteHref, site } from '../data/site';
 ---
@@ -32,7 +33,7 @@ import { quoteHref, site } from '../data/site';
     l'accordo da firmare prima che mi invii i file. Può anche scaricarlo qui sotto e leggerlo prima.
   </p>
   <p>
-    <a href="/nda-sprint.pdf" download data-event="download_nda" data-pos="riservatezza">Scarichi l'accordo di riservatezza (PDF)</a>
+    <a href={u('/nda-sprint.pdf')} download data-event="download_nda" data-pos="riservatezza">Scarichi l'accordo di riservatezza (PDF)</a>
     <br /><small>[Il PDF attuale è un segnaposto: il testo dell'accordo va preparato da un legale.]</small>
   </p>
 

@@ -1,3 +1,5 @@
+import { u } from '../utils/url';
+
 // Dati del sito in un solo posto.
 // Tutto ciò che è tra parentesi quadre è un segnaposto: resta evidente finché Roberto non lo fornisce.
 
@@ -18,13 +20,13 @@ export const site = {
 };
 
 export const nav = [
-  { label: 'Servizi', href: '/servizi' },
-  { label: 'Come lavoro', href: '/#come' },
-  { label: 'Chi è Roberto', href: '/roberto-spirli' },
-  { label: 'FAQ', href: '/domande-frequenti' },
+  { label: 'Servizi', href: u('/servizi') },
+  { label: 'Come lavoro', href: u('/#come') },
+  { label: 'Chi è Roberto', href: u('/roberto-spirli') },
+  { label: 'FAQ', href: u('/domande-frequenti') },
 ];
 
-export const quoteHref = '/preventivo';
+export const quoteHref = u('/preventivo');
 
 /** Le quattro strade del passaggio 1 del form. */
 export const starts = [

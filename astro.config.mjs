@@ -2,9 +2,14 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
+// Su GitHub Pages (anteprima) il workflow imposta SITE_URL e SITE_BASE.
+// Con il dominio definitivo (da confermare: sprintspirli.it) la base è "/".
+const site = process.env.SITE_URL ?? 'https://www.sprintspirli.it';
+const base = process.env.SITE_BASE ?? '/';
+
 export default defineConfig({
-  // Dominio da confermare con Simone (prima scelta: sprintspirli.it).
-  site: 'https://www.sprintspirli.it',
+  site,
+  base,
   integrations: [
     sitemap({
       // La pagina di ringraziamento non va indicizzata.

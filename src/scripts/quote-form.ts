@@ -370,7 +370,7 @@ function initQuoteForm(form: HTMLFormElement) {
       try {
         sessionStorage.removeItem(STORAGE_KEY);
       } catch {}
-      location.href = '/grazie';
+      location.href = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/grazie`;
     } catch {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Invii la richiesta';
