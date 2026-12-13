@@ -2,7 +2,7 @@
 import logoUrl from '../../assets/logo/logo_sf_violanotte.svg?url';
 import { nav, quoteHref, site } from '../data/site';
 
-const path = Astro.url.pathname;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
 <header class="header on-dark" data-header>

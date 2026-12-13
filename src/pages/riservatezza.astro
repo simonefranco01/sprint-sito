@@ -1,0 +1,44 @@
+---
+import TextPage from '../layouts/TextPage.astro';
+import { quoteHref, site } from '../data/site';
+---
+
+<TextPage
+  title="Riservatezza dei file: disegni e progetti al sicuro | Sprint"
+  description="Come uso e conservo foto, disegni e file 3D che mi invia. Accordo di riservatezza (NDA) scaricabile, da firmare prima dell'invio."
+  eyebrow="Riservatezza dei file"
+  h1="I suoi disegni restano suoi."
+  lead="Foto, disegni e file 3D servono solo per il suo pezzo. Se vuole, firmiamo un accordo di riservatezza prima che me li mandi."
+>
+  <h2>Come uso i file</h2>
+  <ul>
+    <li>Li uso solo per valutare la richiesta, preparare il preventivo e realizzare il suo pezzo.</li>
+    <li>Non li mostro e non li passo ad altri. Non li uso come esempio o caso studio senza il suo permesso scritto.</li>
+    <li>Li apro e li lavoro io, di persona.</li>
+  </ul>
+
+  <h2>Come li ricevo</h2>
+  <p>
+    I file inviati con il modulo passano attraverso [servizio del modulo, da confermare]. I file grandi può mandarli con un
+    link WeTransfer o Google Drive.
+  </p>
+
+  <h2>Per quanto tempo li conservo</h2>
+  <p>[Periodo di conservazione da definire con Roberto.] Può chiedermi di cancellarli in qualsiasi momento scrivendo a {site.email}.</p>
+
+  <h2>Accordo di riservatezza (NDA)</h2>
+  <p>
+    Se i file sono riservati, me lo segnali nel modulo con la casella «Vorrei firmare un accordo di riservatezza». Le mando
+    l'accordo da firmare prima che mi invii i file. Può anche scaricarlo qui sotto e leggerlo prima.
+  </p>
+  <p>
+    <a href="/nda-sprint.pdf" download data-event="download_nda" data-pos="riservatezza">Scarichi l'accordo di riservatezza (PDF)</a>
+    <br /><small>[Il PDF attuale è un segnaposto: il testo dell'accordo va preparato da un legale.]</small>
+  </p>
+
+  <div class="box on-dark">
+    <h2>Vuole mandarmi i file?</h2>
+    <p>Descriva il pezzo e indichi se vuole firmare l'NDA prima.</p>
+    <a class="btn btn--yellow" href={quoteHref} data-event="cta_preventivo" data-pos="riservatezza">Richieda un preventivo</a>
+  </div>
+</TextPage>

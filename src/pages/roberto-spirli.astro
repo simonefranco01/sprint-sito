@@ -1,0 +1,226 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { site, values } from '../data/site';
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.person,
+  jobTitle: 'Progettista meccanico',
+  worksFor: { '@type': 'ProfessionalService', name: site.name },
+};
+
+const nameParts = [
+  { part: 'S', word: 'Spirlì', text: 'Il cognome di Roberto apre la parola: dietro ogni pezzo c’è una persona.' },
+  { part: 'print', word: 'Print', text: 'La stampa, strato su strato: lo strumento, non il fine.' },
+  { part: 'Sprint', word: 'Sprint', text: 'L’efficienza di chi arriva dritto alla soluzione.' },
+];
+---
+
+<Base
+  title="Roberto Spirlì, progettista meccanico da oltre 20 anni | Sprint"
+  description="Roberto Spirlì è progettista meccanico da oltre 20 anni. Con Sprint progetta e realizza componenti su misura e segue ogni pezzo di persona."
+  jsonLd={[person]}
+>
+  <PageHero eyebrow="Chi è Roberto" title="Progettista meccanico da oltre 20 anni." lead="Con Sprint segue ogni pezzo di persona: dal primo messaggio alla spedizione." />
+
+  <section class="section" data-motion>
+    <div class="wrap g2 bio">
+      <div class="bio__media rv">
+        <div class="led bio__frame">
+          <!-- Sostituire con la foto vera di Roberto (AVIF/WebP, con dimensioni esplicite e testo alternativo) -->
+          <div class="bio__photo">[Foto vera di Roberto al banco o al CAD]</div>
+        </div>
+        <div class="bio__badge" aria-hidden="true">
+          <p class="bio__badge-big">20+</p>
+          <p>anni di progettazione</p>
+        </div>
+      </div>
+      <div class="bio__text">
+        <h2 class="h2 rv">Chi progetta il suo pezzo</h2>
+        <p class="rv">
+          Roberto Spirlì è progettista meccanico da oltre 20 anni. [Esperienza: settori, tipi di macchine e di componenti
+          su cui ha lavorato, da Roberto.]
+        </p>
+        <h3 class="bio__sub rv">Perché ha avviato Sprint</h3>
+        <p class="rv">[Il motivo, con le parole di Roberto: due o tre frasi.]</p>
+        <p class="rv">
+          Con Sprint la stampa 3D è uno strumento: prima si progetta, poi si stampa. Il valore è la soluzione tecnica.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="values section" data-motion aria-labelledby="values-title">
+    <div class="wrap">
+      <h2 id="values-title" class="h2 rv">Quattro valori, con la prova.</h2>
+      <p class="lead rv values__lead">Un valore conta solo se si vede nel lavoro.</p>
+      <ol class="g4 values__list" role="list">
+        {
+          values.map((v, i) => (
+            <li class="value rv">
+              <span class="value__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="value__title">{v.title}</h3>
+              <p class="value__text">{v.text}</p>
+              <p class="value__proof"><span>Prova</span> {v.proof}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" data-motion aria-labelledby="name-title">
+    <div class="wrap">
+      <h2 id="name-title" class="h2 rv">Perché si chiama Sprint</h2>
+      <p class="lead rv name__lead">Il nome unisce tre parole.</p>
+      <ul class="g3 name__list" role="list">
+        {
+          nameParts.map((n) => (
+            <li class="name rv">
+              <p class="name__word">{n.word}</p>
+              <p class="name__text">{n.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <FinalCta title="Mi racconti il pezzo che le serve." />
+</Base>
+
+<style>
+  .bio {
+    gap: 64px;
+    align-items: center;
+  }
+  .bio__media {
+    position: relative;
+  }
+  .bio__frame {
+    padding: 3px;
+    border-radius: 14px;
+  }
+  .bio__photo {
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 4 / 5;
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--lavanda);
+    color: var(--viola);
+    font-size: 13px;
+  }
+  .bio__badge {
+    position: absolute;
+    right: -20px;
+    top: 40px;
+    padding: 16px 20px;
+    border-radius: 10px;
+    background: var(--viola);
+    color: var(--bianco);
+    box-shadow: 0 20px 40px rgba(43, 20, 112, 0.35);
+    font-size: 13px;
+    font-weight: 600;
+    animation: float 4s ease-in-out infinite;
+  }
+  .bio__badge-big {
+    font-family: var(--font-titoli);
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--giallo);
+  }
+  .bio__text {
+    display: grid;
+    gap: 18px;
+  }
+  .bio__text p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--testo);
+  }
+  .bio__sub {
+    margin-top: 12px;
+    font-size: 22px;
+    color: var(--viola-notte);
+  }
+
+  .values {
+    background: var(--lavanda);
+  }
+  .values__lead,
+  .name__lead {
+    margin: 12px 0 44px;
+  }
+  .values__list,
+  .name__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .value {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 24px;
+    border-radius: 12px;
+    background: var(--bianco);
+  }
+  .value__n {
+    font-family: var(--font-titoli);
+    font-size: 28px;
+    color: var(--viola);
+  }
+  .value__title {
+    font-size: 20px;
+    color: var(--viola-notte);
+  }
+  .value__text {
+    flex: 1;
+    font-size: 16px;
+    color: var(--testo);
+  }
+  .value__proof {
+    padding-top: 14px;
+    border-top: 1px solid var(--morbido-2);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--grafite);
+  }
+  .value__proof span {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--viola);
+  }
+
+  .name {
+    padding-top: 20px;
+    border-top: 3px solid var(--viola);
+  }
+  .name__word {
+    font-family: var(--font-titoli);
+    font-size: clamp(32px, 1.4rem + 2vw, 44px);
+    color: var(--viola);
+  }
+  .name__text {
+    margin-top: 8px;
+    font-size: 17px;
+    color: var(--testo);
+  }
+  @media (max-width: 960px) {
+    .bio__media {
+      max-width: 440px;
+      width: calc(100% - 24px);
+      margin: 0 auto;
+    }
+    .bio__badge {
+      right: -12px;
+    }
+  }
+</style>

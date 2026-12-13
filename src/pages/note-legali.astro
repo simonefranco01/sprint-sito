@@ -1,0 +1,26 @@
+---
+import TextPage from '../layouts/TextPage.astro';
+import { site } from '../data/site';
+---
+
+<TextPage
+  title="Note legali | Sprint"
+  description="Dati dell'attività Sprint by Roberto Spirlì: ragione sociale, partita IVA, sede e contatti."
+  eyebrow="Note legali"
+  h1="Note legali"
+>
+  <dl>
+    <dt>Ragione sociale</dt>
+    <dd>{site.legalName}</dd>
+    <dt>Titolare</dt>
+    <dd>{site.person}</dd>
+    <dt>Partita IVA</dt>
+    <dd>{site.vat}</dd>
+    <dt>Sede</dt>
+    <dd>{site.location}</dd>
+    <dt>Telefono</dt>
+    <dd><a href={site.phoneHref}>{site.phoneDisplay}</a></dd>
+    <dt>Email</dt>
+    <dd>{site.email}</dd>
+  </dl>
+</TextPage>

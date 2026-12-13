@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { faq } from '../data/site';
+
+// Dati strutturati FAQPage: solo le risposte complete, mai i segnaposto.
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq
+    .filter((f) => !f.pending)
+    .map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+};
+---
+
+<Base
+  title="Domande frequenti su ricambi, stampa 3D e preventivi | Sprint"
+  description="Resistenza dei pezzi stampati, materiali, file riservati, pezzo singolo, spedizione in tutta Italia: le risposte di Roberto Spirlì."
+  jsonLd={[faqLd]}
+>
+  <PageHero eyebrow="FAQ" title="Domande frequenti" lead="Non trova la sua domanda? Me la scriva nel modulo o su WhatsApp." />
+
+  <section class="section faq-page" data-motion>
+    <div class="wrap faq-page__grid">
+      <div class="faq-page__list">
+        {
+          faq.map((f, i) => (
+            <details class="qa rv" open={i === 0}>
+              <summary>{f.q}</summary>
+              <p class:list={{ 'is-pending': f.pending }}>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+      <aside class="faq-page__aside on-dark rv">
+        <h2>I suoi disegni restano suoi.</h2>
+        <p>File usati solo per il suo pezzo. Accordo di riservatezza su richiesta, prima dell'invio.</p>
+        <a href="/riservatezza">Come tratto i file <span aria-hidden="true">→</span></a>
+      </aside>
+    </div>
+  </section>
+
+  <FinalCta />
+</Base>
+
+<style>
+  .faq-page {
+    background: var(--lavanda);
+  }
+  .faq-page__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+  }
+  .qa {
+    margin-bottom: 12px;
+    border-radius: 10px;
+    background: var(--bianco);
+  }
+  .qa summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 24px;
+    list-style: none;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--viola-notte);
+    cursor: pointer;
+  }
+  .qa summary::-webkit-details-marker {
+    display: none;
+  }
+  .qa summary::after {
+    content: '+';
+    flex-shrink: 0;
+    font-family: var(--font-titoli);
+    font-size: 22px;
+    line-height: 1;
+    color: var(--viola);
+    transition: transform 0.3s var(--ease);
+  }
+  .qa[open] summary::after {
+    transform: rotate(45deg);
+  }
+  .qa p {
+    padding: 0 24px 22px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--testo);
+  }
+  .qa p.is-pending {
+    color: var(--viola);
+    font-weight: 600;
+  }
+  .faq-page__aside {
+    position: sticky;
+    top: 110px;
+    padding: 32px;
+    border-radius: 12px;
+    background: var(--viola);
+    color: var(--bianco);
+  }
+  .faq-page__aside h2 {
+    margin-bottom: 10px;
+    font-size: 22px;
+  }
+  .faq-page__aside p {
+    margin-bottom: 18px;
+    color: var(--morbido-2);
+  }
+  .faq-page__aside a,
+  .faq-page__aside a:hover {
+    color: var(--giallo);
+    font-weight: 700;
+  }
+  @media (max-width: 960px) {
+    .faq-page__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .faq-page__aside {
+      position: static;
+    }
+  }
+</style>

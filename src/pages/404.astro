@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { quoteHref } from '../data/site';
+---
+
+<Base title="Pagina non trovata | Sprint" description="La pagina cercata non esiste." noindex>
+  <PageHero eyebrow="Errore 404" title="Questo pezzo manca." lead="La pagina che cerca non esiste o è stata spostata.">
+    <div class="nf__ctas">
+      <a class="btn btn--yellow btn--lg" href={quoteHref} data-event="cta_preventivo" data-pos="404">Richieda un preventivo</a>
+      <a class="btn btn--ghost btn--lg" href="/">Torni alla Home</a>
+    </div>
+  </PageHero>
+</Base>
+
+<style>
+  .nf__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 36px;
+  }
+</style>

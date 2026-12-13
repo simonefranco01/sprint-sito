@@ -1,14 +1,20 @@
 ---
 import { quoteHref, site } from '../data/site';
+
+interface Props {
+  title?: string;
+  href?: string;
+}
+const { title = 'Ha un pezzo che manca, si è rotto o va inventato?', href = `${quoteHref}?da=problema` } = Astro.props;
 ---
 
 <section class="final on-dark" data-motion aria-labelledby="final-title">
   <div class="floor" aria-hidden="true"></div>
   <div class="glow final__glow" aria-hidden="true"></div>
   <div class="wrap final__wrap">
-    <h2 id="final-title" class="final__title rv">Ha un pezzo che manca, si è rotto o va inventato?</h2>
+    <h2 id="final-title" class="final__title rv">{title}</h2>
     <div class="final__ctas rv">
-      <a class="btn btn--yellow btn--lg btn--pulse" href={`${quoteHref}?da=problema`} data-event="cta_preventivo" data-pos="finale">
+      <a class="btn btn--yellow btn--lg btn--pulse" href={href} data-event="cta_preventivo" data-pos="finale">
         Mi descriva il problema
       </a>
       <a class="btn btn--ghost btn--lg" href={site.whatsappHref} data-event="whatsapp" data-pos="finale">

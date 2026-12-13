@@ -123,3 +123,56 @@ export const quoteForm = {
   ],
   environments: ['Sotto carico o sforzo', 'Temperatura alta o bassa', 'Olio, grasso o sostanze chimiche', "All'esterno"],
 };
+
+/** I quattro valori del brand book, ciascuno con la sua prova. */
+export const values = [
+  {
+    title: 'Competenza tecnica',
+    text: "Ogni pezzo è valutato per l'uso che dovrà avere, non solo per la forma.",
+    proof: 'Modelli CAD, materiali scelti e spiegati.',
+  },
+  {
+    title: 'Trasparenza',
+    text: 'Se una soluzione non è adatta, lo dico prima, invece di promettere.',
+    proof: 'Preventivo scritto con limiti, tempi e costi.',
+  },
+  {
+    title: 'Qualità verificata',
+    text: 'Nessun pezzo consegnato sapendo che non è conforme.',
+    proof: 'Verifiche dimensionali e foto prima della spedizione.',
+  },
+  {
+    title: 'Rapporto diretto',
+    text: "Un solo interlocutore, dall'idea al pezzo finito.",
+    proof: 'Si parla con chi progetta e realizza.',
+  },
+];
+
+/** Tutte le FAQ. "pending: true" = risposta da completare: mostrata come segnaposto
+ *  e esclusa dai dati strutturati FAQPage. */
+export const faq: { q: string; a: string; pending?: boolean }[] = [
+  {
+    q: "Il pezzo stampato sarà resistente quanto l'originale?",
+    a: 'Valuto carico e temperatura prima e scelgo il materiale. Se non basta, lo scrivo nel preventivo.',
+  },
+  { q: 'Come sceglie il materiale?', a: '[Risposta da Roberto]', pending: true },
+  {
+    q: 'Non ho il disegno: si può fare lo stesso?',
+    a: 'Sì: dal pezzo, da foto con le misure o anche solo dal problema.',
+  },
+  { q: 'Il mio file è realizzabile?', a: 'Lo controllo prima di stampare: geometria, materiale, uso.' },
+  { q: 'Quanto costa e in quanto tempo arriva?', a: '[Fasce indicative da Roberto]', pending: true },
+  { q: 'Fa anche un solo pezzo?', a: 'Sì, il pezzo singolo è il lavoro più frequente.' },
+  { q: 'Lavora con tutta Italia?', a: 'Sì: file e foto online, pezzo con spedizione tracciata.' },
+  { q: 'I miei disegni restano riservati?', a: 'Sì, usati solo per il suo pezzo. NDA su richiesta.' },
+  { q: 'Il file CAD resta mio?', a: '[Da confermare con Roberto]', pending: true },
+  {
+    q: 'Si può copiare un ricambio fuori produzione?',
+    a: '[Testo da far controllare a un legale: niente marchi, niente componenti di sicurezza]',
+    pending: true,
+  },
+  {
+    q: 'Quando la stampa 3D non è la soluzione giusta?',
+    a: 'Quando carico, temperatura o normative lo escludono: glielo dico prima del preventivo.',
+  },
+];
